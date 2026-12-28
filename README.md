@@ -8,10 +8,7 @@
 
 There is a connected set $X \subseteq \mathbb{R}^3$ with at least two points and small inductive dimension one such that
 
-$$
-\forall Y \subseteq X,\qquad
-\bigl(Y\text{ is connected and } |Y|>1\bigr) \Longrightarrow Y \cong X.
-$$
+$\forall Y \subseteq X,\quad (Y \text{ is connected and } |Y| > 1) \Longrightarrow Y \cong X.$
 
 Both spaces carry the Euclidean subspace topology. The construction works in ZFC without the continuum hypothesis. The quantifier ranges over **all** subsets, with no regularity assumption.
 
