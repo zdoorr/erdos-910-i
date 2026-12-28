@@ -1,0 +1,161 @@
+\section{Closed sets, patterns and compression}\label{sec:press}
+\subsection{A closed-set test}
+Choose a countable dense subset $D_0$ of $\R$ omitting $0$ and both
+coordinates of every member of $J_0$. Let $G$ be the union, in every
+plane of $K$, of the horizontal and vertical lines at levels in $D_0$.
+Then $G$ is dense in $K$, lies in $V\setminus J$, and any two of its
+points in one plane can be joined by a compact polygonal path in that
+plane's grid. Write $\mathcal C=\{0,1\}^{\N}$ with the product topology.
+
+\begin{lemma}\label{lem:seed}
+There exists $h_*:\mathcal C\to G$ such that every closed
+$F\subseteq\mathcal C\times K$ meeting $\{c\}\times G$ for each
+$c\in\mathcal C$ meets the graph of $h_*$.
+\end{lemma}
+\begin{proof}
+The product has a countable base. Code a closed set by the basic
+open sets missing it. At the distinct code $c_F$ of each qualifying
+set choose $h_*(c_F)$ in its section at $c_F$, with value in $G$.
+Fill all unused codes with a fixed member of $G$.
+\end{proof}
+
+This use of closed sets is related to the connected graph method of
+Jones \cite{Jones}. We shall need a copy of this same function on finite
+stops in every interval. Its values may be highly discontinuous.
+
+\subsection{Compressing closed fibres}
+Suppose that in an open interval $U$ we have closed nondegenerate
+intervals $[a_q,b_q]$, $q\in\Q$, with $b_q<a_r$ for $q<r$, and with
+dense union of interiors. Define
+\begin{equation}\label{eq:cut}
+ \kappa_U(t)=\sup\{q\in\Q:b_q<t\}\qquad(t\in U).
+\end{equation}
+The intervals on each side of $t$ bound the cut, and
+\begin{equation}\label{eq:compare}
+ q<\kappa_U(t)\ \Longleftrightarrow\ b_q<t,\qquad
+ \kappa_U(t)<q\ \Longleftrightarrow\ t<a_q.
+\end{equation}
+For example, if $b_q<t$, an interior point of some interval lies
+strictly between $b_q$ and $t$. Its index exceeds $q$, and any
+intermediate index has right endpoint below $t$. The other strict
+comparison is symmetric. Conversely the asserted endpoint inequalities
+follow by comparing with an intermediate rational. Thus $\kappa_U$
+is continuous, nondecreasing, onto $\R$, and its fibre at $q$ is the
+whole closed interval. An irrational fibre is a singleton, since a
+nontrivial interval of constancy would contain a child interior.
+The inverse on irrational values is continuous, as one sees by
+bracketing the unique preimage with two nearby points.
+
+For $|p|=n\ge1$, compress the children in $I_p$ by the next digit,
+writing the map as $\pi_p$. Thus $\pi_p(v(x))=x_n$ for $x|n=p$.
+Call $U$ \emph{saturated at depth $n$} if every $n$-cell meeting $U$
+is contained in $U$. In such a $U$, order all its depth $n+1$ cells
+together. Their order is countable, dense and without endpoints.
+Indeed their interiors are dense, distinct closures have a gap, and
+each closure is internal to its parent. Reindex them increasingly by
+$\Q$ and apply \eqref{eq:cut}. This is the total compression at depth
+$n$. It allows a single correspondence to span several parents and
+their intervening cuts. In the single-parent case we may and do use
+the original next digit.
+
+\fig{compression}{A total compression across two displayed parents.
+The graph is schematic. A rational level includes both ends of its
+closed child. At an irrational level there is one preimage. The
+unshaded portions stand for further cells and finite stops.}{fig:press}
+
+\subsection{Patterns on the compressed line}
+A \emph{pattern} consists of a compact $C\subseteq\R\setminus\Q$ and
+an arbitrary map $C\to V\setminus J$. A copy on another compactum
+is transported by a strictly monotone homeomorphism of the supports.
+We specify the direction when necessary. Every such $C$ is nowhere
+dense and has only countably many clopen subsets, by compactness and
+a countable base.
+
+Given a countable collection of patterns, close it under clopen
+restriction and application of elements of $\widehat\Gamma$ to the
+values. This still gives a countable collection $\mathcal L$. A line
+of colours is \emph{rich for $\mathcal L$ with background $\alpha$}
+if it consists of a specified countable disjoint collection of compact
+copies of members of $\mathcal L$, takes the value $\alpha$ elsewhere,
+and contains designated copies of each pattern in both directions in
+every open interval. Such a line always exists. Enumerate pattern,
+direction and rational open interval requirements. At each step
+avoid the finitely many earlier compacta and place the requested copy
+in a remaining gap by an affine map with rational translation and
+nonzero rational slope of the required sign. It still misses $\Q$.
+In particular every rational receives the background colour.
+
+Realize $h_*$ on a compact subset of $\R\setminus\Q$ by sending the
+binary digits to $1,2$ and applying $v$. This is a continuous embedding
+by Lemma~\ref{lem:address}. Call the resulting pattern the seed.
+Start with $F_1\equiv\alpha_0$. At step $n\ge1$, take the seed and
+the restrictions of $F_n$ to all compacta of the form
+\begin{equation}\label{eq:scrap}
+ \big((\R\setminus L_n)\cap [a,b]\big)
+       \setminus\bigcup_{r=1}^{k}(a_r,b_r)
+\end{equation}
+with rational endpoints. These sets avoid the rationals. Close this
+collection as above to obtain $\mathcal L_n$, take a rich line $c_n$
+with background $\alpha_n$, and set
+\[
+ F_{n+1}(t)=
+ \begin{cases}
+ c_n(\pi_p(t)),&t\in I_p,\ |p|=n,\\
+ F_n(t),&t\notin L_n .
+ \end{cases}
+\]
+For each finite stop $t$, let $F(t)$ be its eventual value. Once
+$t\notin L_n$ it never changes. In particular in
+$I_p\setminus L_{n+1}$ the final value is $c_n(\pi_p(t))$, including
+the two endpoints of every child, both of which receive $\alpha_n$.
+
+\begin{lemma}[Local copies]\label{lem:copies}
+Every nonempty real open interval contains the image of a continuous
+injection $j:\mathcal C\to\R$ consisting of finite stops, with
+$F(j(c))=h_*(c)$ for all $c$. Also, for every sufficiently large $n$
+the interval contains a finite stop of height $\alpha_n$.
+\end{lemma}
+\begin{proof}
+Take a cell with closure in the interval, pull a seed copy back by
+the inverse of $\pi_p$ on irrational values, and use the preceding
+formula. For the second assertion take an endpoint of a child of
+any sufficiently deep cell in the interval.
+\end{proof}
+
+\begin{lemma}[Compatibility of total compression]\label{lem:mixed}
+Let $U$ be saturated at depth $n\ge1$. On its total compression line
+put $m_U(q)=\alpha_n$ at rationals and
+$m_U(z)=F(\kappa_U^{-1}(z))$ elsewhere, using the unique preimage.
+Then $m_U$ is rich for $\mathcal L_n$ with background $\alpha_n$, and
+\[
+ F(t)=m_U(\kappa_U(t))\qquad(t\in U\setminus L_{n+1}).
+\]
+\end{lemma}
+\begin{proof}
+The only rational fibres relevant to the displayed equality are
+child endpoints. Their parent compressions take rational values, so
+the equality holds there as well.
+
+For the older part $U\setminus L_n$, enumerate rational closed
+intervals inside $U$ and remove from each the interiors of the
+preceding ones. Intersect with $\R\setminus L_n$. This partitions the
+older part into compacta of the form \eqref{eq:scrap}, since no
+rational boundary point belongs to that part. Total compression is
+injective there and takes only irrational values, as all the new closed
+children lie inside their parents.
+
+For each parent $I_p\subset U$, transport the designated compact
+copies on the $c_n$ line by $z\mapsto\kappa_U(\pi_p^{-1}(z))$.
+On their irrational supports this map is continuous and strictly
+increasing, with irrational values. The images are disjoint from
+one another and from the old part. All other positions read
+$\alpha_n$. Finally, any open interval on the total line contains a
+rational label of a child. In the same parent one can find a second
+label inside that interval. Indeed one may first choose two rational
+labels on either side, then use the density of the order inside the
+parent between its chosen child and the appropriate neighbour or end
+of that parent. The parent labels are a convex subset of the rational
+order with no endpoints. Between two such labels an open interval
+of the parent compression is available. Richness of $c_n$ supplies
+the desired copies there.
+\end{proof}

@@ -1,0 +1,98 @@
+\section{A countable family of coordinated line maps}\label{sec:line}
+
+The next lemma solves two problems at once. We can match the colours
+on the irrational positions and prescribe the order on the rational
+positions. We can also make the rational permutations for distinct
+requests sufficiently independent.
+
+\begin{lemma}[Line matching]\label{lem:line}
+Suppose two lines $c,c'$ are rich for the same collection, closed under
+clopen restriction and the value transformations in $\widehat\Gamma$.
+Let their background values be $\alpha,\alpha'$ and let
+$g\in\widehat\Gamma$ satisfy $g\alpha=\alpha'$. In either prescribed
+orientation there is a homeomorphism $P$ of $\R$ carrying $\Q$ onto
+$\Q$ with
+\begin{equation}\label{eq:line}
+                    c'(P(t))=g(c(t))\quad(t\in\R).
+\end{equation}
+One rational pair can be imposed in advance.
+\end{lemma}
+
+\begin{proof}
+Keep a compact partial matching, initially empty or consisting of
+the given pair. Both projections are injective and the matching has
+the specified orientation. It matches rational points to rational
+points and parts of the specified copies to parts of specified copies.
+In each copy the unused remainder is relatively clopen. We can work
+in increasing order by reflecting the target coordinate if needed.
+
+An unpaired rational belongs to an open gap of the compact first
+projection. The corresponding gap in the second projection is open
+and nonempty, since a largest paired point on the left and a smallest
+one on the right, whenever both exist, have strictly ordered images.
+Any rational in it can be used, with the option of avoiding a finite
+forbidden set. This does not affect the compact patterns.
+
+For a designated source copy the unused part is compact. The open
+gaps of the complement of the first projection give a disjoint open
+cover of that part, so only finitely many meet it. The pieces are
+relatively clopen in the copy. For each piece, transfer its colours
+by $g$ and choose a designated copy with the required orientation in
+the corresponding target gap. The entire target copy there is unused.
+The resulting matching is still compact, and the unused parts still
+have the required property. The reverse task uses $g^{-1}$.
+These operations only specify the new pairs. No intervening intervals
+are filled in at a finite stage.
+
+Enumerate the rational and the designated-copy tasks in both directions.
+The rational bijection in the limit extends uniquely by order completion
+to a real homeomorphism. All matched pairs lie on its graph, since
+the intervening rational cuts determine their images. The remaining
+points on the two sides have the respective background colours, proving
+\eqref{eq:line}.
+\end{proof}
+
+A labelled rational edge for a map $P_\lambda$ joins $q$ to
+$P_\lambda(q)$ with its given direction. Edges can be traversed either
+way. A walk is \emph{reduced} if it has no adjacent traversal and
+reverse traversal of the same edge. In a cyclically reduced closed walk
+the same condition applies across the join.
+
+\begin{lemma}[Simultaneous rational permutations]\label{lem:forest}
+For countably many labelled applications of Lemma~\ref{lem:line},
+each either free of prescribed pairs or required to fix zero, the maps
+can be chosen so that every nonempty cyclically reduced closed walk
+of rational edges consists of prescribed loops at zero.
+\end{lemma}
+\begin{proof}
+Initialize all the required loops. Interleave the countable task
+lists, using one task at a time. When a new rational pair is required,
+choose its unprescribed end to be nonzero, different from its prescribed
+end and unused in either role for \emph{every} label. Only finitely
+many nonzero rationals have been used so far, since all compact copies
+avoid $\Q$. A compact partial matching is maintained separately for
+each label.
+
+Give zero rank $0$. Give the fresh end chosen at stage $k$ rank $k+2$.
+All other nonzero rationals get rank $1$. An end already used can
+never be a future fresh end. Thus every edge other than a prescribed
+loop has a unique higher end. At any positive-rank vertex at most one
+edge, including its label and direction, joins it to a lower vertex.
+A maximum-rank occurrence of positive rank in a cyclically reduced
+closed walk would force an immediate reversal. This proves the claim.
+\end{proof}
+
+For every $n\ge1$ apply Lemma~\ref{lem:forest} on the single line
+$c_n$ to all names
+\begin{equation}\label{eq:name}
+ (\sigma,\varepsilon,g,\ell),\qquad
+ \sigma\in\{0,1\}^n,\quad\varepsilon\in\{+,-\},\quad
+ g\in\Gamma,\quad g\alpha_n=\alpha_n,\quad \ell\in\{0,1\}.
+\end{equation}
+The orientation is $\varepsilon$. The bit $\ell=1$ prescribes
+$0\mapsto0$ and is called a lock. The resulting maps will be the
+\emph{standard} choices at level $n$. During the construction we also
+use exceptional maps prescribed on one arbitrary rational pair by
+Lemma~\ref{lem:line}. They are never counted as standard choices.
+The sign in \eqref{eq:name} concerns order on the line and is
+independent of the direction of traversal of an edge.

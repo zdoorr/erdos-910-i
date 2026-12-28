@@ -1,0 +1,39 @@
+{
+  "export_file_path": "theorems.ndjson",
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "unsafe_permit_all_axioms": false,
+  "nat_extension": true,
+  "string_extension": true,
+  "num_threads": 2,
+  "print_success_message": true,
+  "print_axioms": true,
+  "pp_to_stdout": true,
+  "pp_declars": [
+    "Answer910.witness",
+    "Answer910.negative",
+    "ZFC910.counterexample3_dimension",
+    "ZFC910.erdos_910_i_false_in_three",
+    "ZFC910.constructed_model",
+    "ZFC910.Narrow.Construction.component",
+    "ZFC910.Narrow.Construction.countEndpoints",
+    "Answer910.exact_size",
+    "Answer910.RationalSpace.rational",
+    "Answer910.punctiform",
+    "ZFC910.Narrow.Construction.family",
+    "Answer910.endpoints",
+    "Answer910.structure_three",
+    "ZFC910.Narrow.Construction.delete_all",
+    "Answer910.partitions",
+    "Answer910.hereditary"
+  ],
+  "pp_options": {
+    "proofs": false,
+    "width": 100,
+    "indent": 2
+  }
+}

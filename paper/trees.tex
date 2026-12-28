@@ -1,0 +1,151 @@
+\section{A tree of segments and a tree of planes}\label{sec:tree}
+\subsection{The order completion of the address space}
+Order $\A=\Q^\N$ lexicographically, beginning at digit zero. Write
+$P_0$ for its eventually zero sequences. Between two different
+addresses we can insert a member of $P_0$ by using an intermediate
+rational at the first difference and then zeros. Thus $P_0$ is a
+countable dense linear order without endpoints. Fix an order
+isomorphism $\eta:\Q\to P_0$, and put
+\[
+ v(x)=\sup\{q\in\Q:\eta(q)<x\}.
+\]
+The initial segment is nonempty and bounded above. Inserting a third
+address proves $q<v(x)$ if and only if $\eta(q)<x$. Consequently $v$
+is strictly increasing, $v(\eta(q))=q$, and $v^{-1}(\Q)=P_0$.
+
+For a nonempty finite word $p$ let $I_p$ be the open interval between
+the infimum and supremum of the images of its extensions. Put
+$L_n=\bigcup_{|p|=n}I_p$ for $n\ge1$, and $L_0=\R$. Write
+$x|n$ for the first $n$ digits, and $p^\frown q$ for a word with an
+appended digit. These intervals are called \emph{cells}.
+\begin{lemma}\label{lem:address}
+An address image $v(x)$ lies in $I_p$ exactly when $x$ extends $p$.
+Closures of distinct cells of the same depth are strictly separated.
+Each child closure lies inside its parent. The $L_n$ are dense open
+sets and
+\[
+ v(\A)=\bigcap_{n\ge1}L_n,\qquad
+ W=v(\A\setminus P_0)=\Big(\bigcap_{n\ge1}L_n\Big)\setminus\Q ,
+\]
+and the closed cells along any address shrink to its image.
+\end{lemma}
+\begin{proof}
+Varying the first unused digit in both directions puts each extension
+strictly between the bounds. Two intermediate digits at the first
+difference of distinct prefixes give a positive gap between their
+closures. The same argument using smaller and larger siblings bounds
+a child closure inside its parent. All rational points lie in every
+$L_n$. Membership in all layers gives compatible prefixes by nesting
+and separation. If the resulting address had a different image, a
+rational strictly between the two points would have every one of the
+same prefixes. This is impossible. The same rational separation on
+either side of an address proves the shrinking assertion.
+\end{proof}
+
+There are three kinds of real positions. We call $W$ the
+\emph{ordinary addresses}, $\Q$ the \emph{marks}, and
+$\R\setminus v(\A)$ the \emph{finite stops}. Cell endpoints are finite
+stops. Each nonempty interval contains the closure of a cell and,
+in fact, such closures at every sufficiently large depth. Thus finite
+stops are dense and $W$ is a dense $G_\delta$.
+
+\subsection{Gluing blocks}
+For either tree take a block $D$ with origin $0$, a countable set
+of distinct nonzero attachment points $b_a$ in it, and a positive
+weight $s_p$ on each finite word $p$ in the attachment labels. From here on we use $ap$ for
+a child of $p$ in a \emph{block} tree, so the newest label comes first.
+A point has coordinates $x_p\in D$ with
+\begin{equation}\label{eq:blocks}
+ |\{p:x_p\ne0\}|<\infty,\qquad
+ x_{ap}\ne0\ \Longrightarrow\ x_p=b_a,\qquad
+ d(x,y)=\sum_p s_p\|x_p-y_p\|.
+\end{equation}
+The nonzero coordinates lie on one finite chain. A point in block
+$p$ has its specified coordinate there, the forced attachment
+coordinates at its ancestors and zeros elsewhere. The origin in a
+child is exactly the attachment point in the parent. The last active
+block gives a canonical representation, with the root used for the
+all-zero point. Each block is closed and isometric to the scaled copy
+of $D$, so the whole space is separable when $D$ is separable.
+
+For $T$ take $D=[0,1]$. Attach a child at a rational $t\in(0,1)$
+if the last nonzero digit of $\eta(t)$ is $1$. Both attachment marks
+and other marks are dense in every open subinterval, since any prefix
+can be continued to end in $1$ or $2$ and then zeros. Fix an injection
+$\nu$ from the block indices into $\N$, take $s_p=\rho_{\nu(p)}$,
+and write $p(t)$ for the point of segment $p$ at coordinate $t$.
+Use a fixed injection into $\N$ of pairs consisting of a segment
+number and a rational position. The identifier $i$ of a marked point
+is always read in its parent segment if it is an attachment.
+In particular each identifier names at most one point in the whole
+tree.
+
+\begin{lemma}\label{lem:tree}
+The segment $[x,y]_T$ consists of the legal points whose coordinates
+lie between the respective coordinates of $x$ and $y$. It is a metric
+arc if $x\ne y$. Projection onto it is given by taking coordinatewise
+medians with $x,y$, and is $1$-Lipschitz. The directions
+\[
+ D_a(b)=\{t:a\notin[b,t]_T\},\qquad b\ne a,
+\]
+are the components of $T\setminus\{a\}$, are open, and form a subbase
+for the topology. There are at most three directions at a point.
+The points with one direction, called \emph{original tips}, are the
+left root endpoint and the right endpoints of the segments.
+\end{lemma}
+\begin{proof}
+Every finite collection of points lies in a finite subtree obtained
+by adjoining the finitely many segments in their ancestor chains.
+In this subtree the unique route varies each relevant coordinate
+monotonically, so its length equals \eqref{eq:blocks}. Equality in
+the triangle inequality through a third point is precisely
+betweenness in each coordinate. The common point of the three pairwise
+routes gives the median formula, hence also the Lipschitz bound. The
+same finite-tree argument identifies the directions and their
+number. Each direction contains around $t$ the open ball of radius
+$d(t,a)$. The other directions are also open, and each direction is
+path connected.
+
+To refine a ball about $x$, first discard a tail of segment weights
+of total sum smaller than half its radius. For each remaining
+coordinate $p$, impose sufficiently close upper and lower bounds on
+$t_p$ around $x_p$. A strict upper bound $t_p<c$ with $x_p<c<1$
+is enforced by staying in the direction of $x$ at $p(c)$, and
+similarly for lower bounds. These finitely many restrictions suffice
+by \eqref{eq:blocks}.
+\end{proof}
+
+A set $S\subseteq T$ is \emph{convex} if it contains all segments
+between its points. Every connected subset is convex, by the direction
+separations. Directions cut out a subbase also on a convex subtree,
+using cuts in the subtree, since a cut outside it cannot separate
+its points. It follows that a betweenness-preserving bijection in both
+directions between convex subtrees is a homeomorphism.
+
+\subsection{Height space and endpoint data}
+For $K$ take $D=\R^2$ with the maximum norm, all $s_p=1$, and a
+countable dense set $J_0\subset D\setminus\{0\}$ of attachments
+specified in Section~\ref{sec:motion}. Write $[p,z]$ for the point with
+local coordinate $z$ in plane $p$, $o$ for the root origin, $V=K\setminus
+\{o\}$ and $J=\{[p,a]:a\in J_0\}$ for the countable set of joints.
+It is dense in $K$. Removing a joint separates the child side from
+the rest. Indeed the side where the corresponding child coordinate
+is nonzero is open, and every route from that side to the other side
+passes through the joint, with the two distances adding there.
+Both sides meet the interiors of plane patches.
+
+Enumerate $J$ as $(e_n)_{n\in\N}$. Prescribe $H=e_n$ at the right
+endpoint of a child whose attachment address ends in $n,1,0,0,\ldots$,
+where $n$ is read as a rational. The last nonzero digit specifies the
+place of the $1$, so there is no ambiguity. Give all remaining original
+tips height $e_0$. The tips of each prescribed height are dense in
+$T$. Indeed any nonempty open set contains an open piece of an original
+segment. Attachment marks of the required form are dense in this
+piece, and only finitely many child lengths exceed any given positive
+bound. All other heights will lie in $V\setminus J$.
+
+\fig{blocks}{Left, a finite part of the parameter tree. At a marked
+attachment the incoming child starts at the very same point of the
+parent segment. Right, two consecutive height planes share one joint.
+The planes have equal metric weights. The drawings indicate incidence
+only.}{fig:blocks}

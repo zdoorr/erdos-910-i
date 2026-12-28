@@ -1,0 +1,21 @@
+simultaneousRealLine : ∃ W g p,
+  Dense W ∧
+    IsGδ W ∧
+      (∀ (q : ℚ), ↑q ∉ W) ∧
+        (∀ (r : RealRequest) (x y : ℝ), x < y ↔ if r.up = true then (g r) x < (g r) y else (g r) y < (g r) x) ∧
+          (∀ (r : RealRequest) (q : ℚ), (g r) ↑q = ↑((p r) q) ∧ r.src q = r.dst ((p r) q)) ∧
+            (∀ (r : RealRequest), ⇑(g r) '' W = W) ∧
+              ∀ (V : Type) (x : V) (act : RealRequest → V ≃ V),
+                ∃ h, ∀ (r : RealRequest), ∀ x ∈ W, h ((g r) x) = (act r) (h x)
+freeRealLine : ∃ W ρ p,
+  Dense W ∧
+    IsGδ W ∧
+      (∀ (q : ℚ), ↑q ∉ W) ∧
+        (∀ (r : RealRequest) (x y : ℝ),
+            have g := ρ (FreeGroup.of r);
+            x < y ↔ if r.up = true then g x < g y else g y < g x) ∧
+          (∀ (r : RealRequest) (q : ℚ), (ρ (FreeGroup.of r)) ↑q = ↑((p r) q) ∧ r.src q = r.dst ((p r) q)) ∧
+            ∀ (w : FreeGroup RealRequest), ∀ x ∈ W, (ρ w) x ∈ W ∧ ((ρ w) x = x → w = 1)
+'ZFC910.Digit.inhabitedRequests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFC910.Digit.simultaneousRealLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFC910.Digit.freeRealLine' depends on axioms: [propext, Classical.choice, Quot.sound]

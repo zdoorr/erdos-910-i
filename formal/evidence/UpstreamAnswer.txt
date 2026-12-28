@@ -1,0 +1,6 @@
+'Erdos910.QuestionType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Problem910.Question' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[defeq] theorem Answer910.same_question : Erdos910.QuestionType = Problem910.Question :=
+rfl
+'Answer910.same_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer910.upstream_negative' depends on axioms: [propext, Classical.choice, Quot.sound]

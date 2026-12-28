@@ -1,0 +1,3 @@
+@[expose] def Erdos910.QuestionType : Prop :=
+∀ (n : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))),
+  IsConnected X → X.Nontrivial → ∃ Y ⊆ X, IsConnected Y ∧ Y.Nontrivial ∧ ¬Nonempty (↑Y ≃ₜ ↑X)

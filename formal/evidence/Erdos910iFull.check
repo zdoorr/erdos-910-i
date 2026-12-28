@@ -1,0 +1,24 @@
+def Problem910.Question : Prop :=
+∀ (n : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))),
+  IsConnected X → X.Nontrivial → ∃ Y ⊆ X, IsConnected Y ∧ Y.Nontrivial ∧ ¬Nonempty (↑Y ≃ₜ ↑X)
+def Problem910.Witness : Prop :=
+∃ X,
+  IsConnected X ∧
+    (∃ a ∈ X, ∃ b ∈ X, a ≠ b) ∧
+      smallInductiveDimension ↑X = 1 ∧ ∀ Y ⊆ X, IsConnected Y → (∃ a ∈ Y, ∃ b ∈ Y, a ≠ b) → Nonempty (↑Y ≃ₜ ↑X)
+'ZFC910.counterexample3_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFC910.constructed_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFC910.Narrow.Construction.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFC910.Narrow.Construction.countEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFC910.erdos_910_i_false_in_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer910.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer910.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer910.exact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer910.RationalSpace.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer910.punctiform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFC910.Narrow.Construction.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer910.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer910.structure_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFC910.Narrow.Construction.delete_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer910.partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer910.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]

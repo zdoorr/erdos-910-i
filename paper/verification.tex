@@ -1,0 +1,55 @@
+\section{Formal verification and scope}\label{sec:formal}
+The accompanying Lean development uses Lean~4.36.0 and
+\href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{Mathlib at revision \lean{fc4f59e577fe}}.
+The propositions in \lean{Problem910.lean} were elaborated separately
+from the proof. For a second comparison, the question was elaborated
+with the public imports of the pinned Formal Conjectures project
+\cite{FC}. Lean checked the equality of the two propositions by
+reflexivity. The proof does not import the database's conjecture
+declaration. In particular it is the negation of the universal
+assertion that is proved.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration in the accompanying development\\
+\midrule
+Three-dimensional witness & \lean{ZFC910.counterexample3_dimension}\\
+Negation of 910(i) & \lean{Answer910.negative}\\
+Counting and nested copies & \lean{Answer910.exact_size}\\
+Compact sets and paths & \lean{Answer910.punctiform}\\
+Non-cut points and fibres & \lean{Answer910.structure_three}\\
+Deletion and partitions & \lean{Answer910.hereditary}\\
+Joint model and category & \lean{ZFC910.constructed_model}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The combined source \lean{Erdos910iFull.lean} imports only Mathlib
+modules. The nine source modules and the combined file were checked
+separately. A single export of sixteen declarations and their
+dependencies was accepted locally by \lean{leanchecker},
+\lean{leanchecker-paranoid}, Lean4Lean and Nanoda. The two latter
+programs reported 28,087 and 29,862 declarations, respectively, using
+their own counting conventions. The only axiom declarations in the
+export were \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. The code uses no additional set-theoretic
+hypothesis. These statements concern the classical Lean formalization.
+No translation into the first-order language of set theory is claimed.
+
+Theorem~\ref{th:free} and Corollary~\ref{cor:transport} are verified
+in the separate file \lean{FreeLine.lean} by
+\lean{ZFC910.Digit.freeRealLine} and
+\lean{ZFC910.Digit.simultaneousRealLine}, respectively. The general topological arguments of
+Sections~\ref{sec:compact} and~\ref{sec:part} are paper proofs and
+lie outside the exported declarations. The same applies to the
+comparison with alternative height assignments in Section~\ref{sec:category}.
+The presentation above uses ordinary mathematical notation and sometimes
+combines several formal steps.
+
+\paragraph{Computational assistance.}
+OpenAI Codex was used in developing the construction, writing and
+testing the Lean proofs, and preparing this manuscript. The accompanying
+source and verification records permit independent inspection of the
+statements and proof terms.

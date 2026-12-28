@@ -1,0 +1,172 @@
+\section{Matching individual paths}\label{sec:path}
+
+Fix a pruning $S$. We work on oriented paths in $T$ and in $S$, with
+arclength increasing from the attachment end to the free end. The
+\emph{side direction} at an interior point is the part off the path
+projecting to that point. There is at most one such direction. In $S$
+we count only its intersection with $S$. Give each internal mark
+colour $1$ if this direction is nonempty and colour $0$ otherwise.
+
+\begin{lemma}\label{lem:colours}
+Both colours occur densely in the interior of every nondegenerate
+path on either side. Every open subarc contains unmarked finite
+stops of height $\alpha_n$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+A subarc contains an open piece of a single segment. Marks without
+attachments give colour $0$ there, and Lemma~\ref{lem:copies} gives
+the stops. For colour $1$ take the inverse image of the open subarc
+under path projection. This is relatively open in the tree under
+consideration and contains an original tip by \eqref{eq:dense}.
+That tip is not interior to the path. Its projection has a retained
+third direction, and hence is a mark of colour $1$.
+\end{proof}
+
+We first match open paths with a fixed initial motion $g$. At a
+matched position $r$ let $\theta_r$ be the motion after the corrections
+recorded there. For clarity, a test value $v$ over a source position
+$r$ is allowed to be arbitrary at a mark. At an unmarked position it
+must equal $H(r)$. This convention includes the height of \emph{every}
+point projecting to an internal position, since an unmarked internal
+position has no side direction.
+
+\begin{lemma}[Fixed initial motion]\label{lem:patch}
+Let $(a,b)_T$ and $(c,d)_T$ be the open interiors of two oriented
+paths, the latter in $S$. Suppose $g$ satisfies \eqref{eq:ready} for
+the two sets of internal mark identifiers. There is an increasing
+homeomorphism of the open arclength intervals, written $r\mapsto r'$,
+preserving both mark colours, with $\theta_r=g_{\ell(r)}$ and
+\begin{equation}\label{eq:onpath}
+                       H(r')=\theta_r H(r).
+\end{equation}
+Each record uses only matched internal pairs, with no repetition in
+either role, and a mark's own pair occurs last. If $r_j\to r$ in
+the interior and $v_j$ are allowed test values over $r_j$, then
+\begin{equation}\label{eq:localtwo}
+ v_j\to H(r)\quad\Longleftrightarrow\quad
+ \theta_{r_j}v_j\to H(r').
+\end{equation}
+As $r_j$ tends to either outer end, the same equivalence holds with
+\emph{any} fixed $u\in V$ and $gu$ in place of $H(r),H(r')$.
+\end{lemma}
+
+\begin{proof}
+We use the following observation repeatedly. If $\theta_j=\lambda_j g$
+and each $\lambda_j$ eventually fixes the same neighbourhood of
+$gu$, then $\theta_j v_j\to gu$ if and only if $v_j\to u$.
+In fact, a bijection fixing a neighbourhood pointwise cannot carry
+any other point into it. For products of turns whose two indices
+tend uniformly to infinity this observation applies by
+Section~\ref{sec:motion}. Here uniformity means that for each bound
+all turns in the product are eventually above it, with no bound
+required on the number of factors.
+
+\emph{Single segments with finite-stop ends.}
+Take $n$ so large that all four ends have left $L_n$ and $g$ fixes
+$\alpha_m$ for all $m\ge n$. Neither coordinate interval can cut an
+$n$-cell, so both are saturated. On such a piece arclength is an
+affine coordinate, increasing or decreasing with the original segment
+coordinate. Choose the sign that makes the arclength matching
+increasing. Lemma~\ref{lem:colours} and \eqref{eq:ready} give an
+actual request. Apply Theorem~\ref{th:sim}.
+
+At an ordinary position or a cell endpoint the source height belongs
+to $\mathcal P$, and so does its image under $g$. All turns fix a
+common neighbourhood there, proving \eqref{eq:localtwo}. At any
+other position apply Lemma~\ref{lem:germ} with a bound large enough
+to fix a neighbourhood of $\theta_rH(r)$. Nearby nonordinary records
+extend the given record by turns fixing this neighbourhood. At nearby
+ordinary points the test value is their own height in $\Orb$, so the
+omitted turns of the given record act trivially on its successive
+images. Thus one may use $\theta_r$ as the fixed motion in the
+observation in either case. The outer-end assertion follows from
+the outer-end clause of Lemma~\ref{lem:germ}.
+
+\emph{Single segments with arbitrary ends.}
+Choose corresponding bi-infinite increasing sequences of cuts tending
+to the ends of each open interval. At each pair choose unmarked
+finite stops of the same height $\alpha_n$ fixed by $g$. One first
+specifies small open intervals for the two cuts and then uses
+Lemma~\ref{lem:colours} at a sufficiently large common level.
+Match consecutive gaps by the preceding argument, giving the cuts
+empty records. The outer-end assertion for each gap proves continuity
+in the sense of \eqref{eq:localtwo} across its cuts. Towards an outer
+end the gaps eventually contain none of any fixed finite list of low
+identifiers on either side. Hence all edits there are late and the
+outer-end assertion holds for the entire interval.
+
+\emph{Changes of original segment.}
+The two paths have finitely many internal changes of segment. At
+each such change the point is an attachment mark, possibly with its
+third direction missing in the pruning. Induct on the sum of the
+numbers of changes. Choose a change on either side and match it to
+any internal mark of the same colour on the other side. Write the
+oriented pair as $i\mapsto j$ and set $g'=\tau_{ij,g(u_i)}g$.
+Choose one corresponding pair of unmarked cuts on each side of the
+central pair. Their heights in each pair agree and are fixed by
+both $g$ and $g'$. Match the two inner gaps with $g'$ and the two
+outer ones with $g$ by induction. Each subproblem has fewer changes,
+and \eqref{eq:ready} on the inner gaps follows from the two-role
+argument. Prefix the central edit to the inner records and use it
+alone at the centre. Its two roles cannot be repeated there.
+At the centre use the outer-end assertion for $g'$ on both sides.
+At the auxiliary cuts the two motions agree on the cut height.
+At the original outer ends the initial motion is still $g$.
+This proves all the assertions.
+\end{proof}
+
+\subsection{Landing at a prescribed free end}
+For the global construction the two new paths will run in as yet
+unused directions $L,R$ with attachment points $a,c$. We include
+all mark identifiers of $L,R$ in \eqref{eq:ready}, including those
+off the proposed paths. Suppose $H(c)=gH(a)$, $b\in L$ is an original
+tip, and $d\in R$ is a relative tip of $S$. Set $w=H(b)$ and $z'=H(d)$.
+We consider either $z'=gw$ or the data of
+Lemma~\ref{lem:landing}(ii) with this $w,z'$ and a given stage $k$.
+
+\begin{lemma}\label{lem:path}
+Under these assumptions one can match $[a,b]_T$ to $[c,d]_T$
+in order, including both ends. At each internal position the
+motion has the form $\theta_r=\lambda_r g_j$, where $\lambda_r$
+is a finite product of turns from matched pairs on the new paths.
+The conclusions about marks, \eqref{eq:onpath} and
+\eqref{eq:localtwo} hold. At the initial end the limiting pair is
+$H(a),H(c)$ and at the free end it is $w,z'$. Each pair of matched
+side directions inherits an admissible motion $\theta_r$ on all
+its unused identifiers.
+\end{lemma}
+\begin{proof}
+In the first case use $g_j=g$ throughout. Otherwise use the sequence
+of Lemma~\ref{lem:landing}. Project the possible exceptional source
+identifier of that lemma onto $[a,b]_T$ if it occurs in $L$. The
+projection is strictly before $b$. A different point projecting to
+$b$ would put this original tip strictly inside a path, and $b$
+itself has no identifier.
+
+Choose paired unmarked cuts tending monotonically to $b,d$, beginning
+strictly beyond that projection on the source side. Require equal
+heights at each pair, chosen among the $\alpha_n$ fixed by all
+$g_j$. This is possible by Lemma~\ref{lem:colours}. Use $g_0$ on the
+first gap and $g_j$ on the subsequent gaps in order. At a cut use
+either adjacent motion with no record. All these applications of
+Lemma~\ref{lem:patch} are legal. On the first gap the initial
+admissibility is unchanged. On later gaps every source identifier,
+including those in branches projecting into the gap, is different
+from the exception, so the postcomposition fixes its current place.
+For a common source and target identifier this preserves the
+stronger equality in \eqref{eq:ready}.
+
+In each gap one may consequently start with the identifiers of
+the gap \emph{and} the side directions projecting into it, and
+apply the two-role argument along each record. Neither role used
+on the path occurs in a side direction on its respective side.
+At an internal mark its final motion sends its own height to the
+corresponding height. This proves inheritance, including at changes
+of segment. At the joins use the outer-end assertions of
+Lemma~\ref{lem:patch}. At the free end the indices of all turns in
+the remaining gaps tend uniformly to infinity, by finiteness of the
+low identifiers. In a fixed neighbourhood of $z'$ these turns and
+their inverses act trivially. Now \eqref{eq:landing} gives the
+two-way assertion for arbitrary varying test values. Continuity at
+the attachment follows from the first gap.
+\end{proof}

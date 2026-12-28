@@ -1,0 +1,137 @@
+\section{A restriction on indecomposable compactifications}\label{sec:compact}
+There is a reason to allow a counterexample whose proper connected
+subsets can omit open sets. We give here a separate argument that
+preceded the construction. A continuum is a nonempty compact connected
+metric space. It is \emph{indecomposable} if it is not the union of two
+proper subcontinua. We use $\mathcal M$ for the ideal of meagre sets
+in Baire space and put $\nu_0=\cov(\mathcal M)$, its covering number.
+
+\begin{theorem}\label{th:compact}
+Let $Y$ be a nondegenerate connected separable metric space with an
+indecomposable metric compactification. It is covered by at most
+$\nu_0$ relatively closed nowhere dense sets $D$ such that
+$Y\setminus E$ is dense and connected for every $E\subseteq D$.
+If $Y$ satisfies \eqref{eq:H}, then $\nu_0=\ccont$.
+If $\nu_0<\operatorname{cf}(\ccont)$, then $Y$ contains
+$2^{\ccont}$ homeomorphism types of nondegenerate connected subspaces.
+\end{theorem}
+
+\begin{proof}
+\emph{Recording local separations.}
+Start with the given compactification $K_0$ in the Hilbert cube.
+Enlarge the family of coordinates on $Y$ in countably many rounds.
+At each round consider the inverse images $F$ of finite unions of
+closed rational cylinders and the inverse images $U,V$ of finite
+unions of open rational cylinders in the coordinates so far. For
+each triple for which a continuous map $F\to\{0,1\}$ exists taking
+values $0,1$ on $F\cap U,F\cap V$, respectively, choose one and
+extend it to a continuous $[0,1]$-valued function on $Y$ by the Tietze
+extension theorem. Add all these functions as coordinates. Take the
+closure $K'$ in the final countable cube.
+
+The projection $K'\to K_0$ has singleton fibres over $Y$. Indeed a
+sequence from $Y$ converging in $K'$ to a point over $y\in Y$
+converges in the original topology to $y$. Hence any proper closed
+subset of $K'$ misses a point of $Y$ even after projection. Thus a
+decomposition of $K'$ would give one of $K_0$.
+
+The new compactification has the following property. Suppose $O$
+is open in $K'$, a subcontinuum $C\subset O$ meets open sets
+$U_0,V_0\subseteq O$, and $Y\cap O$ is continuously coloured in
+two colours. It cannot be constantly zero on $Y\cap U_0$ and constantly
+one on $Y\cap V_0$. Otherwise take a finite union of closed cylinders
+inside $O$ containing $C$ in its interior. Choose open cylinders inside
+that interior meeting $C$ in $U_0,V_0$, respectively, with each
+cylinder contained in the indicated open set. These finitely many
+coordinates were all available by some finite round. The coordinate
+then added for this triple is binary on the closure of the closed
+cylinder trace, hence on $C$, and takes both values on $C$ by
+density. This contradicts connectedness.
+
+\emph{Disjoint choices.}
+For each pair of nonempty open sets $U,V$ in $K'$ there are
+pairwise disjoint open sets $O_j$, each containing a subcontinuum
+meeting both $U,V$. We recall the argument. The composant of $x$
+is the union of all proper subcontinua containing $x$. In an
+indecomposable metric continuum the composants are disjoint or equal,
+dense and meagre \cite{Lipham}. Indeed two intersecting proper
+subcontinua have proper union. Density follows by taking the component
+of $x$ in the complement of a small open set with closure in a prescribed
+target and missing $x$. That component hits its boundary by boundary
+bumping. For meagreness, take these components for all basic open
+sets missing $x$ and with nonempty interior. They cover the composant
+and are nowhere dense by the characterization of indecomposability
+by empty interiors of proper subcontinua.
+
+There are therefore uncountably many composants. In each choose a
+proper subcontinuum meeting both $U,V$. Uncountably many of these
+avoid a common nonempty basic open set. Select a sequence in distinct
+composants and pass to a Hausdorff convergent subsequence by compactness
+of the hyperspace of nonempty compact subsets of $K'$. The limit is
+connected and still avoids the specified open set, hence is proper.
+It meets at most one of the selected continua. Discard that term.
+Each remaining continuum has positive distance from the others taken
+together, since adjoining the limit makes their union compact. Open
+neighbourhoods of radii less than one third of these distances work.
+
+\emph{The covering.}
+Enumerate pairs of nonempty basic open sets as $(U_n,V_n)$, and
+let $(O_{nj},C_{nj})_j$ be the choices just made for row $n$.
+For $f\in\N^\N$ put
+\[
+ Y_f=Y\cap\bigcup_n O_{n,f(n)},\qquad D_f=Y\setminus Y_f .
+\]
+The open set $Y_f$ is dense. In a putative separation choose a
+basic open set for each colour, each meeting $Y_f$ and monochromatic
+on its trace there. At the row for this pair the local separation
+property applied inside $O_{n,f(n)}$ gives a contradiction. Thus
+$Y_f$ is connected, as is every intermediate set between $Y_f$
+and $Y$.
+
+By the eventual-difference characterization
+\cite[Theorem~5.9]{Blass}, there is a family of $\nu_0$ functions
+such that every $a\in\N^\N$ is eventually different from one member.
+Close the family under finite changes, so that the difference may
+be required everywhere. For $y\in Y$ let $a_y(n)$ be the unique
+$j$ with $y\in O_{nj}$, if any, and zero otherwise. A function
+differing everywhere from $a_y$ puts $y$ in $D_f$. This proves the
+covering assertion.
+
+\emph{Counting.}
+We have $|Y|=\ccont$, by separability and a distance function.
+Each fixed homeomorphism type has at most $\ccont$ copies in $Y$,
+by counting continuous maps from a separable representative.
+If \eqref{eq:H} holds then $2^{|D_f|}\le\ccont$ for every $f$.
+Suppose $\nu_0<\ccont$. Some $D_f$ has size at least $\nu_0$, since
+otherwise the union has size at most $\nu_0$. Hence $2^{\nu_0}\le\ccont$.
+Coding a subset by all its intersections with the cover gives
+\[
+ 2^\ccont\le\prod_{f}2^{|D_f|}\le\ccont^{\nu_0}
+ =2^{\nu_0}\le\ccont ,
+\]
+a contradiction. If $\nu_0<\operatorname{cf}(\ccont)$, some $D_f$
+has size $\ccont$. Its arbitrary deletions give $2^\ccont$ different
+connected subspaces and hence as many types.
+\end{proof}
+
+\begin{corollary}
+Under the compactification hypothesis of Theorem~\ref{th:compact},
+if every nondegenerate connected subspace has countable complement,
+then $\cov(\mathcal M)=\ccont$ and
+$\operatorname{non}(\mathcal M)=\aleph_1$.
+\end{corollary}
+\begin{proof}
+All $D_f$ are countable, including for functions outside the chosen
+family. The covering gives the first equality. For
+$|A|<\operatorname{non}(\mathcal M)$ the dual characterization
+in \cite[Theorem~5.9]{Blass} gives one function eventually different
+from every $a_y$ with $y\in A$. Its countably many finite changes
+give sets $D_f$ covering $A$. Thus every such $A$ is countable.
+\end{proof}
+
+The example in Theorem~\ref{th:main} admits no indecomposable metric
+compactification, irrespective of the values of these cardinals.
+Indeed the traces of $x_\varnothing<2/3$ and $x_\varnothing>1/3$
+are connected, cover the space, and each misses a nonempty open set.
+Their closures in any compactification are proper and connected.
+This also holds in every nondegenerate connected copy.

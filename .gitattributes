@@ -1,0 +1,7 @@
+# Keep published proof and archive bytes identical on every platform.
+/formal/** -text
+/paper/** -text
+*.pdf binary
+*.zip binary
+*.md text eol=lf
+SHA256SUMS text eol=lf

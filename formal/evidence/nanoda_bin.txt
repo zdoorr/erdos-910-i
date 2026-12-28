@@ -1,0 +1,329 @@
+theorem Answer910.witness : Problem910.Witness := _
+
+theorem Answer910.negative : Not Problem910.Question := _
+
+theorem ZFC910.counterexample3_dimension :
+  Exists
+    (fun (X : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+    And (IsConnected X)
+      (And (Set.Nontrivial X)
+        (And (Eq (smallInductiveDimension (Set.Elem X)) (OfNat.ofNat 1))
+          (forall (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))),
+          LE.le Y X → IsConnected Y → Set.Nontrivial Y → Nonempty
+            (Homeomorph (Set.Elem Y) (Set.Elem X)))))) :=
+  _
+
+theorem ZFC910.erdos_910_i_false_in_three :
+  Not
+    (forall (n : Nat) (X : Set (EuclideanSpace Real (Fin n))),
+    IsConnected X → Set.Nontrivial X → Exists
+      (fun (Y : Set (EuclideanSpace Real (Fin n))) =>
+      And (LE.le Y X)
+        (And (IsConnected Y)
+          (And (Set.Nontrivial Y) (Not (Nonempty (Homeomorph (Set.Elem Y) (Set.Elem X)))))))) :=
+  _
+
+theorem ZFC910.constructed_model :
+  Exists
+    (fun (C : ZFC910.Narrow.Construction) =>
+    And
+      (Exists
+        (fun (g :
+            ZFC910.Graph (ZFC910.Narrow.Construction.height C) → EuclideanSpace Real
+              (Fin (OfNat.ofNat 3))) =>
+        And (Topology.IsEmbedding g)
+          (And (IsConnected (Set.range g))
+            (And (Set.Nontrivial (Set.range g))
+              (And (Eq (smallInductiveDimension (Set.Elem (Set.range g))) (OfNat.ofNat 1))
+                (forall (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))),
+                LE.le Y (Set.range g) → IsConnected Y → Set.Nontrivial Y → Nonempty
+                  (Homeomorph (Set.Elem Y) (Set.Elem (Set.range g)))))))))
+      (And
+        (forall (p : ZFC910.Grove.Slot) {W : Set Real},
+        LE.le W (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1)) → IsOpen W → Set.Nonempty W →
+        (forall {F : Set (Prod Real ZFC910.Sky.K)},
+        IsClosed F → (forall (t : Real),
+          Membership.mem W t → Exists
+            (fun (z : ZFC910.Sky.K) =>
+            And (Membership.mem ZFC910.Narrow.mesh z) (Membership.mem F (Prod.mk t z)))) →
+        Exists
+          (fun (t : Real) =>
+          And (Membership.mem W t)
+            (And (Not (Membership.mem (Set.range ZFC910.Digit.plot) t))
+              (Membership.mem F
+                (Prod.mk t
+                  (ZFC910.Narrow.Construction.height C
+                    (ZFC910.Wood.Spec.segment ZFC910.Grove.tree p t))))))))
+        (And
+          (forall {S : Set ZFC910.Grove.T},
+          Set.Nontrivial S → Iff
+            (IsConnected (ZFC910.trace (ZFC910.Narrow.Construction.height C) S))
+            (And (ZFC910.ConvexIn ZFC910.Grove.paths S)
+              (forall (q : ZFC910.Sky.K),
+              Membership.mem ZFC910.Sky.seams q → ZFC910.Meets S
+                (ZFC910.Narrow.Construction.height C) q)))
+          (And (Set.Countable ZFC910.Narrow.colors)
+            (And (Set.Nontrivial ZFC910.Narrow.colors)
+              (And
+                (forall (s : Nat) (z : ZFC910.Sky.K)
+                  (a._@._internal._hyg.0 : Membership.mem ZFC910.Narrow.colors z) (U : Set Real),
+                IsOpen U → Set.Nonempty U → Not
+                  (IsMeagre
+                    (Set.ofPred
+                      (fun (t : Real) =>
+                      And (Membership.mem U t)
+                        (And (Membership.mem (Set.range ZFC910.Digit.wild) t)
+                          (Eq (ZFC910.Narrow.Construction.h C s t) z))))))
+                (And
+                  (forall {a b : ZFC910.Grove.T} {U : Set Real},
+                  LE.le U (ZFC910.Wood.Way.mid a b) → IsOpen U → Set.Nonempty U → Exists
+                    (fun (W : Set ZFC910.Sky.K) =>
+                    And (IsOpen W)
+                      (Not
+                        (BaireMeasurableSet
+                          (Set.ofPred
+                            (fun (t : Set.Elem U) =>
+                            Membership.mem W
+                              (ZFC910.Narrow.Construction.height C
+                                (ZFC910.Wood.Way.arc a b (Subtype.val t)))))))))
+                  (forall (a b : ZFC910.Grove.T) (z : ZFC910.Sky.K),
+                  Exists
+                    (fun (W : Set ZFC910.Sky.K) =>
+                    And (IsOpen W)
+                      (And (Membership.mem W z)
+                        (forall (U : Set Real),
+                        LE.le U (ZFC910.Wood.Way.mid a b) → IsOpen U → Set.Nonempty U → Not
+                          (IsMeagre
+                            (Set.ofPred
+                              (fun (t : Real) =>
+                              And (Membership.mem U t)
+                                (Not
+                                  (Membership.mem W
+                                    (ZFC910.Narrow.Construction.height C
+                                      (ZFC910.Wood.Way.arc a b t)))))))))))))))))) :=
+  _
+
+theorem ZFC910.Narrow.Construction.component (C : ZFC910.Narrow.Construction) :
+  forall {S : Set ZFC910.Grove.T} {x y : ZFC910.Grove.T},
+  ZFC910.Grove.Scene.Pruned (ZFC910.Narrow.Construction.scene C) S → Membership.mem S y → Ne y
+      x →
+  Eq
+    (connectedComponentIn
+      (SDiff.sdiff (ZFC910.trace (ZFC910.Narrow.Construction.height C) S)
+        (Singleton.singleton (DFunLike.coe (ZFC910.param (ZFC910.Narrow.Construction.height C)) x)))
+      (DFunLike.coe (ZFC910.param (ZFC910.Narrow.Construction.height C)) y))
+    (ZFC910.trace (ZFC910.Narrow.Construction.height C) (Min.min S (ZFC910.Wood.sector x y))) :=
+  _
+
+theorem ZFC910.Narrow.Construction.countEndpoints (C : ZFC910.Narrow.Construction) :
+  forall {S : Set ZFC910.Grove.T},
+  ZFC910.Grove.Scene.Pruned (ZFC910.Narrow.Construction.scene C) S → Set.Countable
+    (Set.ofPred
+      (fun (a : ZFC910.Graph (ZFC910.Narrow.Construction.height C)) =>
+      And (Membership.mem (ZFC910.trace (ZFC910.Narrow.Construction.height C) S) a)
+        (IsConnected
+          (SDiff.sdiff (ZFC910.trace (ZFC910.Narrow.Construction.height C) S)
+            (Singleton.singleton a))))) :=
+  _
+
+theorem Answer910.exact_size :
+  Exists
+    (fun (X : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+    And (IsConnected X)
+      (And (Set.Nontrivial X)
+        (And (Eq (smallInductiveDimension (Set.Elem X)) (OfNat.ofNat 1))
+          (And
+            (forall (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))),
+            LE.le Y X → IsConnected Y → Set.Nontrivial Y → Nonempty
+              (Homeomorph (Set.Elem Y) (Set.Elem X)))
+            (And
+              (Exists
+                (fun (f :
+                    Set.Elem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1)) → Set
+                      (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+                And (StrictMono f)
+                  (forall (t : Set.Elem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))),
+                  And (LT.lt (f t) X) (And (IsConnected (f t)) (Set.Nontrivial (f t))))))
+              (And
+                (Eq
+                  (Cardinal.mk
+                    (Set.Elem
+                      (Set.ofPred
+                        (fun (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+                        And (LT.lt Y X) (And (IsConnected Y) (Set.Nontrivial Y))))))
+                  Cardinal.continuum)
+                (Eq
+                  (Cardinal.mk
+                    (Set.Elem
+                      (Set.ofPred
+                        (fun (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+                        And (LE.le Y X) (And (IsConnected Y) (Set.Nontrivial Y))))))
+                  Cardinal.continuum))))))) :=
+  _
+
+theorem Answer910.RationalSpace.rational :
+  forall {M : Type 0} [inst._@.Erdos910iFull.4158626805._hygCtx._hyg.3 : MetricSpace M]
+    [inst._@.Erdos910iFull.4158626805._hygCtx._hyg.6 : Nonempty M]
+    [inst._@.Erdos910iFull.4158626805._hygCtx._hyg.9 : Countable M],
+  Answer910.RationalSpace.Crowded M → Nonempty (Homeomorph M Rat) :=
+  _
+
+theorem Answer910.punctiform :
+  Exists
+    (fun (X : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+    And (IsConnected X)
+      (And (Set.Nontrivial X)
+        (And (Eq (smallInductiveDimension (Set.Elem X)) (OfNat.ofNat 1))
+          (And
+            (forall (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))),
+            LE.le Y X → IsConnected Y → Set.Nontrivial Y → Nonempty
+              (Homeomorph (Set.Elem Y) (Set.Elem X)))
+            (And (Not (IsCompact X))
+              (And
+                (forall (K : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))),
+                LE.le K X → IsCompact K → IsTotallyDisconnected K)
+                (And
+                  (forall (P : Type 0)
+                    [inst._@.Erdos910iFull.2236343215._hygCtx._hyg.114 : TopologicalSpace P]
+                    [inst._@.Erdos910iFull.2236343215._hygCtx._hyg.117 : CompactSpace P]
+                    [inst._@.Erdos910iFull.2236343215._hygCtx._hyg.120 : ConnectedSpace P]
+                    (f : P → Set.Elem X) (a._@._internal._hyg.0 : Continuous f) (p q : P),
+                  Eq (f p) (f q)) (forall (x y : Set.Elem X), Joined x y → Eq x y)))))))) :=
+  _
+
+theorem ZFC910.Narrow.Construction.family (C : ZFC910.Narrow.Construction) :
+  forall {X : Type 0} [inst._@.Erdos910iFull.1931188202._hygCtx._hyg.4 : TopologicalSpace X],
+  Homeomorph X (ZFC910.Graph (ZFC910.Narrow.Construction.height C)) → Exists
+    (fun (D : Nat → Set X) =>
+    And (Pairwise (fun (i j : Nat) => Disjoint (D i) (D j)))
+      (forall (i : Nat),
+      And (IsClosed (D i))
+        (And (Set.Countable (D i))
+          (And (IsTotallyDisconnected (Compl.compl (D i)))
+            (And
+              (forall (a : X),
+              Membership.mem (D i) a → IsConnected (Compl.compl (Singleton.singleton a)))
+              (forall (A : Set X),
+              IsConnected A → Set.Nontrivial A → Nonempty
+                (Homeomorph (Set.Elem (Min.min A (D i))) Rat))))))) :=
+  _
+
+theorem Answer910.endpoints (C : ZFC910.Narrow.Construction) :
+  forall {X : Type 0} [inst._@.Erdos910iFull.1058740613._hygCtx._hyg.4 : TopologicalSpace X],
+  Homeomorph X (ZFC910.Graph (ZFC910.Narrow.Construction.height C)) → And
+    (Dense (Answer910.nonCut X))
+    (And (Set.Countable (Answer910.nonCut X))
+      (Nonempty (Homeomorph (Set.Elem (Answer910.nonCut X)) Rat))) :=
+  _
+
+theorem Answer910.structure_three :
+  Exists
+    (fun (X : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+    And (IsConnected X)
+      (And (Set.Nontrivial X)
+        (And (Eq (smallInductiveDimension (Set.Elem X)) (OfNat.ofNat 1))
+          (And
+            (forall (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))),
+            LE.le Y X → IsConnected Y → Set.Nontrivial Y → And
+              (Nonempty (Homeomorph (Set.Elem Y) (Set.Elem X)))
+              (And (Dense (Answer910.nonCut (Set.Elem Y)))
+                (And (Set.Countable (Answer910.nonCut (Set.Elem Y)))
+                  (Nonempty (Homeomorph (Set.Elem (Answer910.nonCut (Set.Elem Y))) Rat)))))
+            (And (Not (IsCompact X))
+              (And
+                (forall (K : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))),
+                LE.le K X → IsCompact K → IsTotallyDisconnected K)
+                (And (forall (x y : Set.Elem X), Joined x y → Eq x y)
+                  (And
+                    (Eq
+                      (Cardinal.mk
+                        (Set.Elem
+                          (Set.ofPred
+                            (fun (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+                            And (LT.lt Y X) (And (IsConnected Y) (Set.Nontrivial Y))))))
+                      Cardinal.continuum)
+                    (And
+                      (Eq
+                        (Cardinal.mk
+                          (Set.Elem
+                            (Set.ofPred
+                              (fun (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+                              And (LE.le Y X) (And (IsConnected Y) (Set.Nontrivial Y))))))
+                        Cardinal.continuum)
+                      (Exists
+                        (fun (D : Nat → Set (Set.Elem X)) =>
+                        And (Pairwise (fun (i j : Nat) => Disjoint (D i) (D j)))
+                          (forall (i : Nat),
+                          And (IsClosed (D i))
+                            (And (Set.Countable (D i))
+                              (And (IsTotallyDisconnected (Compl.compl (D i)))
+                                (And (LE.le (D i) (Answer910.nonCut (Set.Elem X)))
+                                  (forall (A : Set (Set.Elem X)),
+                                  IsConnected A → Set.Nontrivial A → Nonempty
+                                    (Homeomorph (Set.Elem (Min.min A (D i))) Rat))))))))))))))))) :=
+  _
+
+theorem ZFC910.Narrow.Construction.delete_all (C : ZFC910.Narrow.Construction) :
+  forall {X : Type 0} [inst._@.Erdos910iFull.1303120346._hygCtx._hyg.9 : TopologicalSpace X],
+  Homeomorph X (ZFC910.Graph (ZFC910.Narrow.Construction.height C)) → Exists
+    (fun (B : Nat → Set X) =>
+    And
+      (Eq
+        (Set.iUnion
+          (fun (n._@.Init.Prelude.427477602._hygCtx._hyg.38 : Nat) =>
+          B n._@.Init.Prelude.427477602._hygCtx._hyg.38)) (Answer910.nonCut X))
+      (And (Pairwise (fun (i j : Nat) => Disjoint (B i) (B j)))
+        (And
+          (forall (i : Nat),
+          And (IsClosed (B i))
+            (And (Set.Countable (B i))
+              (And (IsTotallyDisconnected (Compl.compl (B i)))
+                (forall (A : Set X),
+                IsConnected A → Set.Nontrivial A → Nonempty
+                  (Homeomorph (Set.Elem (Min.min A (B i))) Rat)))))
+          (forall (D : Set X),
+          LE.le D (Answer910.nonCut X) → And (Set.Nontrivial (Compl.compl D))
+            (Iff (IsConnected (Compl.compl D))
+              (forall (i : Nat), LE.le (B i) (closure (SDiff.sdiff (B i) D)))))))) :=
+  _
+
+theorem Answer910.partitions :
+  forall {X : Type 0} [inst._@.Erdos910iFull.873853137._hygCtx._hyg.3 : TopologicalSpace X]
+    (C : ZFC910.Narrow.Construction),
+  Homeomorph X (ZFC910.Graph (ZFC910.Narrow.Construction.height C)) → Answer910.Partitions X :=
+  _
+
+theorem Answer910.hereditary :
+  Exists
+    (fun (X : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+    And (IsConnected X)
+      (And (Set.Nontrivial X)
+        (And (Eq (smallInductiveDimension (Set.Elem X)) (OfNat.ofNat 1))
+          (And
+            (forall (K : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))),
+            LE.le K X → IsCompact K → IsTotallyDisconnected K)
+            (And
+              (Eq
+                (Cardinal.mk
+                  (Set.Elem
+                    (Set.ofPred
+                      (fun (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))) =>
+                      And (LE.le Y X) (And (IsConnected Y) (Set.Nontrivial Y))))))
+                Cardinal.continuum)
+              (forall (Y : Set (EuclideanSpace Real (Fin (OfNat.ofNat 3)))),
+              LE.le Y X → IsConnected Y → Set.Nontrivial Y → And
+                (Nonempty (Homeomorph (Set.Elem Y) (Set.Elem X)))
+                (And (Dense (Answer910.nonCut (Set.Elem Y)))
+                  (And (Set.Countable (Answer910.nonCut (Set.Elem Y)))
+                    (And (Nonempty (Homeomorph (Set.Elem (Answer910.nonCut (Set.Elem Y))) Rat))
+                      (Answer910.Partitions (Set.Elem Y))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 29862 declarations with no errors

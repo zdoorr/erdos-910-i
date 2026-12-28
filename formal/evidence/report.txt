@@ -1,0 +1,47 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib pin fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+lean binary sha256 f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532
+Requested leanchecker, leanchecker-paranoid, lean4lean, nanoda_bin
+Problem910.lean sha256 67449f09234a6c7e228efcd2906a9ba0c7511544a59a84e77a6f4bd10abb3a82
+Erdos910i436.lean sha256 a8918c605da5b912d9832f09e02dfebae8d850f2fea6ad0ec1c97b3c68270703
+Answer910.lean sha256 05413829cb3b08368e68626a88db9dd94271d95181b88814f75f96d5957d5cf8
+Count910.lean sha256 4ed227968213d1e92e46de45c3d7d44664edb8d34cca2d106d7fb93c1e9f1dd6
+Supplement/RationalSpace.lean sha256 beb2f3b9c60e8fbe5d5ffd9f1a3e38279f89cc0c41451158a53b4e711ae3da24
+Supplement/Punctiform.lean sha256 757d1a33cc81f1470a67d253a71eb13f77fe37843bee2be4f9fcdef890adc96a
+Supplement/Endpoints.lean sha256 027c6f49a9ea9ffe7e47079ba75fafd0eae37dcf2a6b1143927948018a72a739
+Supplement/Deletion.lean sha256 3e66bee0177bb2daeb256801a5f07d2b343ab912412826e17c8d93341f2632d9
+Supplement/Partitions.lean sha256 4d265602ee3205a68aed3d7ddf037c1e3dc42761247cc73d2b24f8b1f705fe05
+Supplement/ExportAll.lean sha256 4ab58ce9347bc6dfeda63050e90053bb4381482229e700d0dde4b6885f2de016
+verify.py sha256 4bac241b0a515010ce7cc695f7a1fd8debaf7fec4285bdb1a50272e5a072e298
+Supplement/combine.py sha256 c2f9cbf74e488f3807fe7eb8a002a7d39d6f5cc6a7fc92ddd72f1d5404d3a580
+Supplement/check.py sha256 66506018c620ab3abec5ba081d5cb084b338af9574e679d1470db33053db3249
+Problem910 exit 0 in 36.2 s
+Erdos910i436 exit 0 in 57.6 s
+Answer910 exit 0 in 13.8 s
+Count910 exit 0 in 13.3 s
+RationalSpace exit 0 in 12.5 s
+Punctiform exit 0 in 12.5 s
+Endpoints exit 0 in 13.1 s
+Deletion exit 0 in 14.5 s
+Partitions exit 0 in 15.0 s
+PASS nine local modules and sixteen axiom reports
+Erdos910iFull.lean sha256 75347b4408706cd77efbe7bd1807df51b198233fa8367d5587d3aeb8b9569c28
+Erdos910iFull exit 0 in 120.3 s
+PASS single file and sixteen axiom reports
+ExportAll exit 0 in 124.0 s
+Export 3.1.0, 153324469 bytes
+Export sha256 260e938e6b438478760e5cc10da6d263f726f73a46c59bfebe4acbe1f4582f02
+Exported axioms Classical.choice, Quot.sound, propext
+leanchecker binary sha256 51f6b4098bb0d5b4a4de5c5f8501fac0c53d7236137b3f32d56b7e2717d05853
+leanchecker exit 0 in 21.1 s
+Lean default kernel accepts the solution
+leanchecker-paranoid binary sha256 982581199b1b464b227d78eabcd3ff840aa365a15b264afc9a87448eb2b46c37
+leanchecker-paranoid exit 0 in 30.0 s
+Lean default kernel accepts the solution
+lean4lean binary sha256 fd62cbb629b07e0b6a41d1fca2b3fcdfeb69ee6f69055ec891bb0842396011df
+lean4lean exit 0 in 28.7 s
+checked 28087 declarations
+nanoda_bin binary sha256 a76bed8bc1091842ea7f85996464687ca3945edc6f8194237bf6963503d2d31b
+nanoda_bin exit 0 in 7.5 s
+Checked 29862 declarations with no errors
+PASS all requested checkers

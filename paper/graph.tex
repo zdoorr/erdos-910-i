@@ -1,0 +1,110 @@
+\section{The graph and its connected subsets}\label{sec:graph}
+
+Choose the simultaneous family of Theorem~\ref{th:sim}. At an interior
+point $p(t)$ of an original segment set $H(p(t))=h_{\nu(p)}(t)$.
+Every point other than an original tip has a unique such representation.
+At a child's entrance use its parent's value. At the tips use the
+prescription in Section~\ref{sec:tree}. Consequently
+\begin{equation}\label{eq:joint}
+ H^{-1}(J)=\{\text{original tips}\},\qquad
+ \cl{H^{-1}(q)}=T\quad(q\in J).
+\end{equation}
+For every nonempty open interval $U\subset(0,1)$ and closed
+$F'\subseteq\R\times K$ we have the implication
+\begin{equation}\label{eq:intersection}
+ \left[\forall t\in U\ \exists z\in G\quad (t,z)\in F'\right]
+ \ \Longrightarrow\
+ \left[\exists t\in U\setminus v(\A)\quad(t,H(p(t)))\in F'\right].
+\end{equation}
+Indeed, pull the closed set back along $(c,z)\mapsto(j(c),z)$ from
+Lemma~\ref{lem:copies} and apply Lemma~\ref{lem:seed}.
+In particular every specified grid value occurs at a finite stop
+in every such interval. These occurrences are dense throughout $T$.
+
+\begin{proposition}\label{prop:connected}
+The graph $X_T$ is connected.
+\end{proposition}
+\begin{proof}
+Suppose a separation exists. Using distances to the two parts, take
+disjoint open sets $O_0,O_1$ in $T\times K$ covering the graph and
+meeting it on their respective sides. We say a point in $O_i$ has
+colour $i$.
+
+First, at a common tree position there cannot be grid points of opposite
+colours in the same plane. Otherwise both witnesses persist on an open
+set of tree positions. In it choose a segment piece and a copy
+$j(\mathcal C)$ as above. Join the two grid values by a compact connected
+$L\subseteq G$ in their plane. The closed subset of $\mathcal C\times L$
+left uncoloured by the pullbacks of $O_0,O_1$ meets every vertical
+section, since $L$ is connected. It is closed also in $\mathcal C\times K$.
+Lemma~\ref{lem:seed} forces the graph at a position $p(j(c))$ to be
+uncoloured. This is impossible.
+
+Next suppose opposite-coloured grid witnesses persist on a common
+nonempty open set of tree positions in two different planes. Follow
+the finite chain of planes from the first to the second. At the first
+joint choose, by \eqref{eq:joint}, a tree position in the open set
+whose actual height is that joint. The colour there must be the
+first colour, since grid points in the first plane approach the joint.
+Grid points of the next plane also approach it. Consequently a grid
+witness of the first colour in the next plane persists on a smaller
+nonempty open set, together with the last witness. Repetition
+contradicts the same-plane assertion.
+
+The projections of $O_0$ and $O_1$ onto $T$ are therefore disjoint,
+since any overlap would admit grid witnesses by density and openness.
+They form an open separation of $T$, a contradiction.
+\end{proof}
+
+\begin{definition}
+A \emph{pruning} is a nondegenerate convex $S\subseteq T$ satisfying
+\begin{equation}\label{eq:dense}
+       S\cap H^{-1}(q)\text{ is dense in }S\quad(q\in J).
+\end{equation}
+A relative tip of $S$ is a point of $S$ which lies strictly between
+no two points of $S$.
+\end{definition}
+
+\begin{lemma}[Narrow strips]\label{lem:strip}
+Let $S$ be nondegenerate and convex, and let $U$ be open in $T$ and
+meet $S$. There is a segment $p$ and an open interval $I\subset(0,1)$
+with $p(I)\subset S$ and $\{x\in T:x_p\in I\}\subset U$.
+\end{lemma}
+\begin{proof}
+Go from a point of $S\cap U$ towards a different point of $S$.
+Take an open piece of this arc on a single segment inside $U$ and
+choose a finite stop $r$ on the piece. Only $p(r)$ has $p$-coordinate
+$r$, since $r$ is neither zero nor an attachment. By
+Lemma~\ref{lem:tree} finitely many directions about $p(r)$ have
+intersection inside $U$. The finitely many defining cuts all have
+$p$-coordinate different from $r$. Shrink the piece to an open
+interval about $r$ missing those coordinates. The segment from any
+point of the resulting strip to $p(r)$ cannot pass through a defining
+cut, by coordinatewise betweenness.
+\end{proof}
+
+\begin{proposition}\label{prop:nec}
+If $X_S$ is connected and nondegenerate, then $S$ is a pruning.
+\end{proposition}
+\begin{proof}
+The first projection gives convexity. If \eqref{eq:dense} fails at
+$q$, choose an open $U$ meeting $S$ with no height $q$ on $U\cap S$.
+Write $K\setminus\{q\}=V_0\sqcup V_1$ for the open separation at that
+joint. In the strip of Lemma~\ref{lem:strip} choose finite stops
+$a<b$ with heights in $V_0,V_1$, respectively, by \eqref{eq:intersection}.
+The two coordinate fibres at $a,b$ are singletons.
+On $X_S$, colour points with $x_p<a$ by $0$, those with $x_p>b$
+by $1$, and those with $a\le x_p\le b$ by their height side. The last
+rule is defined throughout the closed strip. Its values at the ends
+agree with the outer rules, so the closed pasting lemma gives a
+continuous surjection onto $\{0,1\}$. This contradicts connectedness.
+\end{proof}
+
+The converse will follow from a homeomorphism. We record two
+consequences of the definition. A pruning has at most countably
+many relative tips, since on each original segment its intersection
+is an interval and only its ends can be relative tips. It is spanned
+by paths between relative tips. Indeed original tips in $S$ are dense.
+At a nonterminal point take two different retained directions and
+an original tip in each. At a relative tip use the point itself and
+any other relative tip. This also applies to $T$.

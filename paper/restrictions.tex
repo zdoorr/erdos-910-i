@@ -1,0 +1,312 @@
+\section{Connected partitions under cardinal assumptions}\label{sec:part}
+
+We record two further restrictions that help explain the use of a
+tree with countably many cutting tests. They concern \emph{arbitrary}
+spaces satisfying \eqref{eq:H}. Neither the statements nor their
+extra hypotheses enter the proof of Theorem~\ref{th:main}.
+
+Let $\mathfrak b$ be the least size of a family in $\N^\N$ unbounded
+under eventual domination. In this section $Y$ is a nondegenerate
+connected separable metric space satisfying \eqref{eq:H}, and we assume
+\begin{equation}\label{eq:M}
+       2^{\aleph_1}>\ccont,\qquad \mathfrak b>\aleph_1 .
+\end{equation}
+Two consequences will be used. Every connected subset misses at
+most countably many points of its closure, by the counting remark
+in Section~\ref{sec:structure}. Also, in an $\aleph_1$-indexed list
+of functions $\N\to\N$, an uncountable sublist has a common pointwise
+upper bound. Take an eventual upper bound and use one of its countably
+many finite modifications.
+
+\begin{theorem}\label{th:parts}
+Under \eqref{eq:M} the following assertions hold.
+\begin{enumerate}
+\item If $A\subseteq Y$ has only countably many relatively clopen
+sets, then $Y\setminus A$ has only countably many components. This
+applies in particular to compact $A$ and to finite unions of connected
+sets.
+\item There is a countable family of partitions of $Y$ into two
+connected sets with countable common boundary such that for each
+$P\subseteq Y$ of cardinality $\kappa$ of uncountable cofinality
+some partition has $\kappa$ points of $P$ in the interior of each side.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{A component construction.}
+Temporarily let $Z$ be connected, $A\ne\varnothing$ and
+$F=Z\setminus A$ second countable. Form a tree starting at $F$.
+Split each disconnected node into two nonempty relatively clopen
+parts. At limits take intersections and discard empty nodes.
+All nodes are closed in $F$. Each branch traced by a point has only
+countably many strict steps. Each step consumes a new basic open set
+meeting the parent and missing the chosen child. Thus recursion up to
+the first uncountable ordinal suffices. The terminal nodes are precisely
+the components, since no split separates points of a connected set.
+
+For a finite union $B$ of nodes, including the empty union, every
+nonempty clopen subset of $Z\setminus B$ meets $A$. For a single
+node this follows by induction. It holds at the root. For a split
+$G=G_0\sqcup G_1$, a clopen set in $Z\setminus G_0$ avoiding $A$
+must lie in $G_1$ by restriction to $Z\setminus G$. The siblings are
+separated, so this set is clopen in $Z$, hence empty. At a limit,
+restrict to the complements of the earlier nodes. For a finite union
+discard contained terms. At the first branching of the remaining terms,
+write $B=B_0\cup B_1$ with $B_i\subseteq G_i$. A clopen set avoiding
+$A$ lies in $G$ as before. Its two parts in the siblings are clopen
+in $Z\setminus B$, and the part in $G_i$ remains clopen on restoring
+$B_{1-i}$ by separation of the siblings. Induction on the number
+of terms proves the assertion. The empty union uses connectedness
+of $Z$.
+
+It follows that any continuous binary colouring of $Z\setminus B$
+is determined by its restriction to $A$. Also, given a finite set
+$D\subset F$, the components avoiding $D$ can be covered by countably
+many nodes avoiding $D$. For nonempty $D$ take the first node avoiding
+$D$ along each relevant branch. It must be a child of a node on the
+branch of some member of $D$, by finiteness. For empty $D$ use the root.
+
+\emph{Proof of (i).}
+Take $Z=Y$ and assume $A\ne\varnothing$. For each nonconstant
+continuous binary colouring $u$ of $A$, consider the family of all
+finite node unions $B$ for which $u$ extends continuously as a binary
+colouring to $Y\setminus B$. If this family and its intersection
+are nonempty, mark one point of the intersection. Include all marks
+in a countable dense sequence $(d_i)$ of $Y$.
+
+If there are uncountably many components of $F$, choose representatives
+of $\aleph_1$ different components missing the sequence. For each
+$n$ use the countable cover above for $D=F\cap\{d_0,\ldots,d_n\}$.
+Record for each representative the index of a covering node in
+each row. By the pointwise bound, an uncountable set $P'$ of these
+representatives is covered, in each row, by a finite union $B_n$
+avoiding $d_0,\ldots,d_n$.
+
+If $Y\setminus P'$ were disconnected, take a nonconstant binary
+colouring there. Its restriction $u$ to $A$ must be nonconstant,
+since otherwise restriction to each $Y\setminus B_n$ forces the
+same constant on the dense sequence. All $B_n$ belong to the family
+for $u$, so that family has empty intersection by the mark rule.
+Its extensions agree on overlaps by the finite-union assertion,
+and glue to a binary function on $Y$. It is continuous at each
+point of $F$, since the omitted node union is closed in $F$ and
+misses that point. It agrees with the original colouring on the
+dense sequence, hence everywhere on $Y\setminus P'$ by continuity
+there, with agreement on $A$ given. At a point of $A$ take an open
+neighbourhood monochromatic on $Y\setminus P'$. A different colour
+at an omitted point would contradict continuity there and density.
+This yields a separation of $Y$. We have thus found a dense connected
+set missing uncountably many points, a contradiction.
+
+\emph{Passing to a compactification.}
+For every nonempty compact connected $T'\subseteq\beta Y$, the
+space $Y\setminus T'$ has at most countably many components.
+Otherwise apply the component construction to $Z=Y\cup T'$ with
+retained set $T'$. Choose $\aleph_1$ representatives avoiding the
+components containing members of a countable dense sequence of $Y$.
+By regularity and the Lindel\"of property of $Y\setminus T'$, we
+can keep uncountably many of them in an open $W'\subseteq\beta Y$
+with $\cl{W'}\cap T'=\varnothing$. Repeat the row argument, keeping
+an uncountable set $P'\subset W'$ and avoiding successive initial
+segments of the sequence. The sets $Z\setminus B_n$ are connected
+since $T'$ is connected. They have common subset $T'$ and their
+union contains the dense sequence. Hence $Z\setminus P'$ is connected.
+A binary separation of $Y\setminus P'$ would extend to this space.
+Extend its restriction to $Y\setminus W'$ to a $[0,1]$-valued
+function on $Y$, then to $\beta Y$. It is binary off $\cl{W'}$
+by density and agrees there with the original colouring on $Y$.
+Paste on the open sets off $\cl{W'}$ and off $T'$. This gives the
+same contradiction as in (i).
+
+\emph{Proof of (ii).}
+First it suffices to split an uncountable $P$ into two uncountable
+parts. Reduce to size $\aleph_1$ and discard the countably many points
+having a neighbourhood meeting $P$ only countably. Suppose no connected
+partition splits this remaining $P$ into two uncountable parts.
+Then no two disjoint connected sets can each meet $P$ uncountably.
+Indeed if $A$ is connected and $D$ a component of $Y\setminus A$,
+then $Y\setminus D$ is connected. To check this last fact, a clopen
+part $B$ of $Y\setminus D$ missing $A$ would make $B\cup D$
+connected. Otherwise a nonempty clopen piece of $B\cup D$ missing
+$D$ would be clopen also in $Y\setminus D$ and separated from $D$
+because $D$ is closed in $Y\setminus A$. It would be clopen in $Y$.
+Connectedness of $B\cup D$ contradicts maximality of $D$ if $B$ is
+nonempty.
+
+For every compact connected $L\subseteq\beta Y$ we now have
+\begin{equation}\label{eq:dich}
+                 P\subseteq L\quad\text{or}\quad
+                 |P\cap L|\le\aleph_0 .
+\end{equation}
+If $P\setminus L$ is nonempty it is uncountable by the thinning
+of $P$. The compactification argument then gives a component $C$ of
+$Y\setminus L$ containing uncountably many selected points. If
+$P\cap L$ is uncountable, apply (i) with $A=C$ to find a second
+connected set disjoint from $C$ meeting $P$ uncountably.
+
+Take a minimal compact connected $T'\subseteq\beta Y$ containing
+$P$, by intersections of chains. Every proper subcontinuum of $T'$
+meets $P$ only countably. We claim that for any nonempty open $U$
+in $\beta Y$ and open $V$ meeting $P$, some compact connected $J'$
+meets both and only countably many points of $P$. If $U$ meets $T'$,
+start at a point of $U\cap T'$ and use boundary bumping in $T'$
+towards a small open set with closure inside $V$, or use a singleton
+if the point lies in $V$. Boundary bumping here holds for compact
+Hausdorff connected spaces, since components in a closed subset
+are quasi-components. A component missing the boundary could be
+separated from it by a relatively clopen neighbourhood, giving a
+nontrivial clopen set of the whole space.
+
+If $U$ misses $T'$, take $x\in U$ and let $R$ be the union of
+the subcontinua through $x$ missing $T'$. The connected compactum
+$\cl R$ meets $T'$. Otherwise the component of $x$ in the closed
+complement of an open neighbourhood of $T'$ with closure disjoint
+from $\cl R$ would be contained in $R$ and meet that neighbourhood's
+boundary. If $\cl R$ contains $P$, some member of the union meets
+$V$. Otherwise \eqref{eq:dich} applies to $\cl R$. Join it at a
+point of contact to a proper subcontinuum of $T'$ meeting $V$ as
+in the first case. This proves the claim.
+
+Fix $p_0\in P$. For every pair of disjoint nonempty basic open
+sets of $Y$, the second containing $p_0$, take open representatives
+in $\beta Y$ and a corresponding $J'_n$ from the claim. There is
+a continuous $h_n:\beta Y\to[0,1]$ zero on $J'_n$ and positive
+on $Y\setminus J'_n$. Use normality to separate individual points
+from $J'_n$, then take a positive summable combination using a
+countable subcover of $Y\setminus J'_n$. Discard from $P$ the point
+$p_0$, the $J'_n$ and a countable dense sequence. Apply the pointwise
+bound to the integer ceilings of $1/h_n(p)$ on the remaining points.
+An uncountable $P'$ remains whose closure in $\beta Y$ misses
+every $J'_n$.
+
+If $Y\setminus P'$ were separated, take the pair of basic open sets
+witnessing opposite colours at some point and at $p_0$. Choose an
+open neighbourhood of $J'_n$ whose closure misses $\cl{P'}$.
+Extend the colouring on the trace of this closed neighbourhood
+first to $Y$ and then to $\beta Y$ as before. Inside the open
+neighbourhood it is binary by density and takes opposite colours
+on $J'_n$ by the two open representatives. This is impossible.
+Again $Y\setminus P'$ is dense and connected, a contradiction.
+
+Both sides of any connected partition have countable common boundary
+by the closure bound. For every pair of basic open sets which can
+lie in opposite interiors, fix one witnessing partition. This
+countable family splits every uncountable set into two parts meeting
+the interiors uncountably, by second countability. If a set of size
+$\kappa$ of uncountable cofinality has no split as stated, discard
+the smaller side and the boundary for each of these partitions.
+Fewer than $\kappa$ points are lost and the remainder cannot be
+split by the family, a contradiction.
+\end{proof}
+
+\begin{corollary}
+Under \eqref{eq:M}, some countable subset of $Y$ meets every
+nondegenerate connected subset. In particular, any pairwise disjoint
+family of such subsets is at most countable.
+\end{corollary}
+\begin{proof}
+Take the union of the common boundaries in Theorem~\ref{th:parts}.
+A connected subset avoiding it stays on one side of each partition,
+hence is countable. A nondegenerate connected metric space is
+uncountable by the distance-function argument.
+\end{proof}
+
+\begin{proposition}\label{prop:mandatory}
+Assume in addition that $\cov(\mathcal M)>\aleph_1$. There is a
+countable family of closed sets covering all but countably many points
+of $Y$, each of the form
+\[
+ M(C,U,V)=\bigcap\{D\in\mathcal L:D\subseteq C,\
+                 D\cap U\ne\varnothing,\ D\cap V\ne\varnothing\},
+\]
+where $\mathcal L$ is a countable family of closed nondegenerate
+connected subsets containing $Y$ as a member, $C\in\mathcal L$,
+and $U,V$ are disjoint basic open sets meeting $C$.
+For each such triple, every connected $A\subseteq C$ meeting
+$U,V$ satisfies $M(C,U,V)\subseteq\cl A$.
+\end{proposition}
+\begin{proof}
+Build $\mathcal L$ from $Y$ in countably many rounds. For every
+previous $C$ and basic open sets $U,V,W'$ choose, when possible,
+a connected subset of $C$ meeting $U,V$ and missing $W'$, and add
+its closure. Here $U,V$ are disjoint. Closedness of $C$ and
+openness of $W'$ preserve the conditions. If a point of $M(C,U,V)$
+missed $\cl A$, use a basic neighbourhood $W'$ of the point missing
+$A$. The chosen witness would exclude the point from $M(C,U,V)$.
+
+Suppose the uncovered set contains a set $P$ of size $\aleph_1$
+disjoint from a fixed countable dense sequence. For each disjoint
+nonempty basic pair, start at $Y$ and successively choose smaller
+members of $\mathcal L$ meeting both open sets, allowing repetitions.
+Enumerate the available choices at every node by $\N$. For each
+$p\in P$ the condition that some chosen set miss $p$ is open dense
+in the resulting Baire space of instructions, by the definition of
+the uncovered set. The covering-number assumption supplies an
+instruction sequence meeting all these conditions for that pair.
+
+For every $p\in P$ record the first omission time in each basic pair.
+The pointwise bound gives an uncountable $P'\subseteq P$ and a
+finite time in each row by which all of $P'$ is omitted. The chosen
+connected set at that time still meets both open sets. Hence no
+separation of $Y\setminus P'$ can be witnessed by basic open sets.
+This contradicts the closure bound since the dense sequence remains.
+\end{proof}
+
+\subsection{The countable-complement condition}
+We finish by comparing the starting point of the construction with
+its conclusion. Consider a nondegenerate connected separable metric
+space $M$ with the property
+\begin{equation}\tag{R}\label{eq:R}
+ A\subseteq M,\quad A\ \text{connected},\quad |A|>1
+ \quad\Longrightarrow\quad |M\setminus A|\le\aleph_0.
+\end{equation}
+The following observation uses neither \eqref{eq:H} nor any
+compactification hypothesis.
+
+\begin{proposition}\label{prop:rudin}
+If $M$ satisfies \eqref{eq:R}, then every nondegenerate connected
+subset is dense, deletion of any finite set preserves connectedness,
+and $\mathfrak b=\aleph_1$.
+\end{proposition}
+\begin{proof}
+Every nonempty open set contains a ball whose distances from its
+centre fill a nontrivial interval, by connectedness. Hence every
+nonempty open set is uncountable. This proves density. If
+$M\setminus\{p\}=U\sqcup V$ were a separation, both $U\cup\{p\}$
+and $V\cup\{p\}$ would be connected. Indeed a clopen piece of either
+missing $p$ would also be clopen in $M$. Thus both $U$ and $V$ would
+be countable by \eqref{eq:R}. This is impossible. The same argument
+can be iterated since \eqref{eq:R} passes to every nondegenerate
+connected subset.
+
+In the proof of Theorem~\ref{th:parts} the only uses of \eqref{eq:H}
+and $2^{\aleph_1}>\ccont$ are through the countability of
+$\cl A\setminus A$ for connected $A$. This follows directly from
+\eqref{eq:R}. Hence if $\mathfrak b>\aleph_1$, part~\textup{(ii)}
+of that proof, applied with $P=M$, gives two disjoint uncountable
+connected sets, contradicting \eqref{eq:R}. A countable family
+$(f_i)$ is eventually bounded by $n\mapsto\max_{i\le n}f_i(n)$,
+so $\mathfrak b\ge\aleph_1$.
+\end{proof}
+
+One possible strategy for obtaining \eqref{eq:H} is to start with
+\eqref{eq:R} and arrange a homeomorphism onto the complement of every
+countable deletion that preserves connectedness. In an ambient space
+of cardinality $\ccont$ there are only $\ccont$ countable sets to
+consider. Under CH one can list them in order type $\omega_1$,
+with countably many earlier requirements at each stage. This
+enumeration alone gives no extension theorem for the required maps.
+When $\ccont>\aleph_1$, even the countability of the earlier
+requirements is lost.
+
+The construction in Sections~\ref{sec:tree}--\ref{sec:limit}
+uses a different finiteness principle. A possible conflict between
+assignments is witnessed by a \emph{finite} word, so only the codes
+of the finitely many requests appearing in that word must be separated
+at one time. Once the heights have been fixed, each individual tree
+extension uses countably many steps. The copies $X_{S_t}$ in
+Section~\ref{sec:structure} show how far this permits us to depart
+from \eqref{eq:R}. Whether three can be replaced by two in
+Theorem~\ref{th:main} is left open here. One dimension for the ambient
+Euclidean space is impossible, since a nondegenerate interval contains
+both a compact interval and an open interval.

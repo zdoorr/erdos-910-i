@@ -1,0 +1,138 @@
+\begin{abstract}
+We construct, without the continuum hypothesis, a connected subset of
+Euclidean three-space with more than one point that is homeomorphic to
+each of its nondegenerate connected subsets. This gives a negative answer
+to Erd\H{o}s's question of 1944, now numbered 910(i). The example has
+small inductive dimension one and exactly continuum many nondegenerate
+connected subsets. Every compact subset is totally disconnected,
+and the non-cut points form a dense copy of the rationals. We characterize
+exactly which sets of non-cut points can be removed while preserving
+connectedness. The construction assigns heights on a metric tree
+simultaneously for continuum many interval correspondences. A common
+set of digit levels for each finite collection of correspondences rules
+out reduced cycles on ordinary infinite addresses. A back-and-forth
+construction then lifts every admissible subtree to a copy of the graph.
+We also obtain a free action on a dense $G_\delta$ subset of the line. Separate
+arguments give restrictions on indecomposable compactifications and
+connected partitions. The counterexample
+and its principal structural properties have been formalized in Lean~4.
+\end{abstract}
+
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+Primary 54D05, 54G20. Secondary 54F05, 54F45, 03E75.}\par
+\smallskip
+\noindent{\small\textit{Keywords.} Connected subsets, homeomorphism types, non-cut points,
+dispersion sets, infinite addresses, dimension theory.}
+
+\section{Introduction}\label{sec:intro}
+A space is \emph{nondegenerate} if it contains at least two points.
+In 1944 Erd\H{o}s asked whether every nondegenerate connected Euclidean
+set contains a nondegenerate connected subset of a different
+homeomorphism type \cite[p.~445]{E44}. He observed that even an arc
+exhibits three types, represented by a closed interval, a half-open
+interval and an open interval. We prove that the minimum number of
+types is one.
+
+\begin{theorem}\label{th:main}
+There exists a nondegenerate connected set $X\subset\R^3$ with
+$\ind X=1$ such that
+\begin{equation*}\tag{H}\label{eq:H}
+ Y\subseteq X,\qquad Y\ \text{connected},\qquad |Y|>1
+ \quad\Longrightarrow\quad Y\cong X .
+\end{equation*}
+Both topologies are the usual subspace topologies. No regularity
+assumption on $Y$ is needed.
+\end{theorem}
+
+In his 1982 account Erd\H{o}s attributed conditional counterexamples
+to M.~E.~Rudin \cite[p.~77]{E82}. Rudin's published theorem
+\cite[p.~15]{R58} gives, under the continuum hypothesis (CH), a
+nondegenerate connected planar set $M$ such that $M\setminus A$ is
+countable for every nondegenerate connected $A\subseteq M$. This
+controls the size of the omitted set. To answer the homeomorphism
+question one must also produce a homeomorphism for every such $A$.
+In our example even the complement of a copy can have cardinality
+$\ccont=2^{\aleph_0}$. The construction uses ordinary choice, including
+a free ultrafilter on $\N$, and works in ZFC.
+
+For a space $Y$ put $N(Y)=\{y\in Y:Y\setminus\{y\}\text{ is connected}\}$.
+A \emph{dispersion set} here means a set whose removal leaves a totally
+disconnected space. The following results describe the example more
+precisely.
+
+\newpage
+\begin{theorem}\label{th:structure}
+The set in Theorem~\ref{th:main} can be chosen with the following
+properties, which also hold in every nondegenerate connected subspace.
+\begin{enumerate}
+\item Every compact subset is totally disconnected. Every continuous
+map from a compact connected space into $X$ is constant.
+\item There are exactly $\ccont$ nondegenerate connected subsets. Among
+the proper ones there is a strictly increasing chain indexed by $(0,1)$.
+\item $N(X)$ is dense and homeomorphic to $\Q$. It admits two partitions
+\[
+ N(X)=\bigsqcup_{j\in\N} B_j=\bigsqcup_{i\in\N} F_i .
+\]
+Each $B_j$ is closed in $X$ and is a dispersion set. Every nondegenerate
+connected $A\subseteq X$ meets every $B_j$ in a copy of $\Q$.
+Each $F_i$ is dense in $X$, and $F_i\cap B_j$ is dense in $B_j$ for
+every $j$.
+\item For every $D\subseteq N(X)$, the complement has at least two
+points and
+\begin{equation}\label{eq:delete}
+ X\setminus D\ \text{is connected}
+ \quad\Longleftrightarrow\quad
+ B_j\subseteq\cl{B_j\setminus D}\quad\text{for all }j.
+\end{equation}
+In particular one may keep a single $F_i$ intact and remove any
+selection of the remaining non-cut points. The result is a copy of $X$.
+\end{enumerate}
+\end{theorem}
+
+The partitions in this theorem apply to the whole space at once.
+When the theorem is applied inside $Y$, the set $N(Y)$ is computed in
+$Y$. Cutting down a tree can create new endpoints.
+
+\subsection{Organization and the order of the quantifiers}
+Let $T$ be a tree made of countably many segments and $K$ a tree of
+planes. We construct $H:T\to K$ and write
+\[
+ X_S=\{(t,H(t)):t\in S\}\qquad(S\subseteq T).
+\]
+The first projection is a continuous bijection from $X_T$ onto $T$.
+Its inverse need not be continuous. A tree homeomorphism $f:T\to S$
+lifts to a graph homeomorphism precisely when for all $x_m\to x$ in $T$,
+\begin{equation}\label{eq:two}
+ H(x_m)\longrightarrow H(x)
+ \quad\Longleftrightarrow\quad
+ H(f(x_m))\longrightarrow H(f(x)).
+\end{equation}
+This follows by testing convergence in each coordinate in both
+directions. The distinction is essential. There are arcs in $T$, while
+every path in $X_T$ is constant.
+
+Sections~\ref{sec:tree}--\ref{sec:motion} specify the two spaces and
+the homeomorphisms of $K$ used to change heights. In
+Sections~\ref{sec:press}--\ref{sec:address} we choose \emph{one} function
+which works for all permitted interval problems. Finite stops are handled
+by compressing actual intervals, marks by pairing and correcting them,
+and the other addresses by propagation along a forest. The forest also
+gives an independent result on free actions of homeomorphisms of the
+line (Theorem~\ref{th:free}).
+
+In Section~\ref{sec:graph} we prove connectedness and extract two necessary
+conditions on $S$ from connectedness of $X_S$. Only at this point do we
+fix a particular $S$. Sections~\ref{sec:path}--\ref{sec:limit} construct
+$f$ and prove \eqref{eq:two}. Section~\ref{sec:dim} embeds the graph
+in three-space, and Sections~\ref{sec:structure}--\ref{sec:category}
+establish the remaining properties. Section~\ref{sec:compact} explains
+a limitation of the approach through indecomposable continua.
+Section~\ref{sec:part} gives conditional restrictions on arbitrary
+examples. Section~\ref{sec:formal} specifies the scope of the formal verification.
+
+Throughout, $\N=\{0,1,\ldots\}$ and $\rho_i=2^{-i}$. Closures, density
+and connectedness are relative to the indicated spaces. We write
+$\ind$ for small inductive dimension. The other question in
+\cite[p.~77]{E82}, concerning the number of connected subsets in
+intrinsic dimension greater than one, is outside the scope of
+Theorem~\ref{th:main}.

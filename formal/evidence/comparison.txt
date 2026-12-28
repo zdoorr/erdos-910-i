@@ -1,0 +1,16 @@
+Formal Conjectures 624d63efb4e81505fe1eb8615bb4e1da46daa367
+https://github.com/google-deepmind/formal-conjectures/blob/624d63efb4e81505fe1eb8615bb4e1da46daa367/FormalConjectures/ErdosProblems/910.lean#L51-L54
+Toolchain leanprover/lean4:v4.36.0
+mathlib pin fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+910.lean Git blob sha256 4dfc68ff065acb71c69fa6d3b747eb8424d31810a7b78637de851eb51edf5346
+Proposition UTF-8 sha256 a10e8bff844c2243c6e39c08a5a90c335d35f6437bb3d9bf73ac7f981e9fbbfa
+PASS proposition text identical in upstream parts.i, Problem910 and UpstreamQuestion
+Only the whitespace outside the proposition was stripped.
+Problem910.lean sha256 67449f09234a6c7e228efcd2906a9ba0c7511544a59a84e77a6f4bd10abb3a82
+checks/UpstreamQuestion.lean sha256 4176681009fbd6373fe5a7e51ce97fbd35e5f26cc8845597d729e67e67d0f6fb
+checks/UpstreamAnswer.lean sha256 316a6162f8620103642072d428d79aba92a2ccd75cdf253c3ecb2aa7ebe29994
+compare.py sha256 7db222dc47d1fec99d7fe8a21ab491d06941c275d93d65fb9e698ad534d7bb52
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+UpstreamQuestion exit 0
+UpstreamAnswer exit 0
+PASS public import FormalConjecturesUtil, same_question via rfl, upstream_negative

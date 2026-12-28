@@ -1,0 +1,132 @@
+\section{Small inductive dimension and the Euclidean realization}\label{sec:dim}
+
+We give the separation argument explicitly. It yields the
+three-dimensional embedding directly, in the dimension-one case of
+the classical embedding theorem \cite[Theorem~1.11.4]{Eng}.
+
+\begin{proposition}\label{prop:embed}
+Let $M$ be a separable metric space covered by countably many relatively
+closed sets $C_j$. Suppose each $C_j$ admits an embedding
+$(p_j,q_j):C_j\to\R^2$ with $p_j$ injective. Then $\ind M\le1$ and
+the embeddings into $\R^3$ are dense among bounded continuous maps
+in the uniform metric.
+\end{proposition}
+
+\begin{proof}
+For $Z\subseteq M$ write $D_M(Z)$ if, for each disjoint closed pair
+$A,B$ in $M$, there are disjoint open neighbourhoods $U,V$ of $A,B$
+with $Z\subseteq U\cup V$.
+
+\emph{Zero-dimensional pieces.}
+The condition $D_M(Z)$ is equivalent to $Z$ having a clopen base.
+One direction follows by separating a point from the complement of
+an open neighbourhood. Conversely choose disjoint closed neighbourhoods
+$A',B'$ of $A,B$. Cover $Z$ by countably many relatively clopen sets
+each missing one of $A',B'$. Subtract earlier members in order to
+obtain a disjoint clopen refinement. Group its pieces into two sets
+$Z_A,Z_B$, the first missing $B'$ and the second missing $A'$.
+Then $A\cup Z_A$ and $B\cup Z_B$ are separated, in the sense that
+neither meets the closure of the other. In a metric space they have
+disjoint open neighbourhoods, for example by comparing distances.
+
+If each $Z_i$ is closed in $M$ and satisfies $D_M(Z_i)$, then
+$D_M(\bigcup_i Z_i)$ holds. Start with $A,B$ and at stage $i$
+separate the current closed pair by $U,V$ covering $Z_i$.
+Adjoin $Z_i\setminus V$ to the first closed set and
+$Z_i\setminus U$ to the second. These enlarged closed sets are
+disjoint. Replace them by disjoint closed neighbourhoods. The two
+increasing unions of interiors give the required open sets.
+
+On the chart of $C_j$ take countably many dense vertical levels.
+Each vertical line meets the image in at most one point. Choose
+countably many dense horizontal levels avoiding the second coordinates
+of these points. The trace of a horizontal line embeds, by the first
+coordinate, in a line missing a dense set, hence has a clopen base.
+Each line trace is closed in $M$. The remaining part of this chart
+has a clopen base of rectangles with sides at the selected levels.
+Let $Z$ be the union of all line traces in all charts. The preceding
+closed-union argument gives $D_M(Z)$. In $M\setminus Z$ each
+$C_j\setminus Z$ is relatively closed and inherits a clopen base
+from its chart remainder. Applying the same argument there and then
+the clopen-base equivalence gives $D_M(M\setminus Z)$.
+
+Separate a point from the complement of any open neighbourhood by
+$U,V$ covering $Z$. The boundary of $U$ lies in $M\setminus Z$
+and therefore has a clopen base. This is $\ind M\le1$.
+
+\emph{Simultaneous separation.}
+For a finite list of disjoint closed pairs $(A_i,B_i)$ we can choose
+continuous $u_i:M\to[0,1]$, zero on $A_i$ and one on $B_i$, such
+that at any point at most one $u_i$ is strictly between zero and one.
+First choose disjoint open neighbourhoods $L_i,R_i$ leaving pairwise
+disjoint remainders $P_i=M\setminus(L_i\cup R_i)\subseteq Z$.
+In the induction step let $P$ be the finite union of the earlier
+remainders. Use $D_M(Z)$ to split $P$ between the two sides of the
+new closed pair, enlarging it by the two closed pieces as above.
+Use $D_M(M\setminus Z)$ on this enlargement. Its remainder avoids
+$P$ and is contained in $Z$.
+
+Choose pairwise disjoint open neighbourhoods $W_i$ of the finitely
+many $P_i$. The closed sets
+\[
+ A_i\cup\big(M\setminus(W_i\cup R_i)\big),\qquad
+ B_i\cup\big(M\setminus(W_i\cup L_i)\big)
+\]
+are disjoint. Apply Urysohn's lemma to them. Only on $W_i$ can
+the resulting $u_i$ take intermediate values.
+
+\emph{Three coordinates.}
+Use the maximum norm. For a bounded continuous $f:M\to\R^3$ take
+$A\ge\|f\|_\infty$, $t_i=f_i+A$, $\delta>0$, and $N\delta>2A$.
+Simultaneously separate the pairs
+$\{t_i\le k\delta\}$ and $\{t_i\ge(k+1)\delta\}$ for
+$i=1,2,3$ and $0\le k\le N$ by functions $u_{ik}$ as above.
+Put
+\[
+     g_i(x)=\max_{0\le k\le N}(k+1)\delta\,u_{ik}(x)-A .
+\]
+A nonzero term in the maximum is at most $t_i+\delta$. If
+$l=\lfloor t_i/\delta\rfloor>0$ the term with $k=l-1$ attains
+$l\delta$, and if $l=0$ the bound from below is automatic.
+Thus $\|g-f\|_\infty\le\delta$. At every point at least two
+coordinates of $g$ lie in $\delta\N-A$.
+
+For any disjoint closed pair $C,D$, let $u:M\to[0,1]$ be zero on
+$C$ and one on $D$. The map
+\[
+              G'=g+\tfrac12\delta u(1,1,1)
+\]
+is within $3\delta/2$ of $f$. At $x\in C,y\in D$ there is at
+least one coordinate in which both grid conditions hold. After
+translation that coordinate separates their values by at least
+$\delta/2$. The bounded continuous maps separating $C,D$ by a
+positive distance therefore form a dense open set.
+
+Take a countable base $(U_i)$ and use all pairs
+$\cl{U_i},M\setminus U_j$ with $\cl{U_i}\subseteq U_j$.
+The Baire theorem in the complete space of bounded continuous maps
+gives a dense intersection. Every map in it is an embedding. Indeed,
+given $x\in U$ open, choose $x\in U_i\subseteq\cl{U_i}\subseteq
+U_j\subseteq U$. A sufficiently small ball about the image of $x$
+has inverse image in $U_j$. This gives injectivity and continuity
+of the inverse on the image.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The values of $H$ lie in $J$ together with the $\widehat\Gamma$-images
+of the grid lines, the reserved $\alpha_n$ and the places $u_i$.
+For finite stops this follows inductively from the construction of
+the pattern collections. The other two cases follow from
+\eqref{eq:heights}. These are countably many closed curves homeomorphic
+to real lines and singletons. Here closedness of a grid line follows
+also from completeness of its isometric parametrization.
+
+Intersect $X_T$ with each product of an original closed segment
+and one of these closed pieces. The two real coordinates on a product
+give an embedding of its trace with the first coordinate injective.
+Consequently Proposition~\ref{prop:embed} applies. The nondegenerate
+connected graph cannot have a clopen base, so its dimension is exactly
+one. Let $X$ be its image under an embedding into $\R^3$. Every
+nondegenerate connected subspace of $X$ pulls back to $X_S$ for a
+pruning $S$, and is homeomorphic to $X$ by Theorem~\ref{th:lift}.
+\end{proof}

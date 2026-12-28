@@ -1,0 +1,257 @@
+\section{Simultaneous assignment on infinite addresses}\label{sec:address}
+\subsection{Interval requests}
+We work on an entire copy of the real line for each segment number $s$.
+Extend the identifiers to an injection $(s,q)\mapsto i(s,q)$ on
+$\N\times\Q$, choosing it on that whole set from the outset. Only
+the coordinates in $(0,1)$ will be used on the tree.
+
+A request consists of a depth $n\ge1$, two nonempty bounded open
+intervals $U,U'$ saturated at depth $n$, two segment numbers $s,s'$,
+a sign $\varepsilon$, and colourings of the rational marks in each
+interval with two colours, both dense. It includes an initial motion
+$g$ satisfying \eqref{eq:ready} on the two sets of mark identifiers,
+and $g\alpha_m=\alpha_m$ for $m\ge n$. All these data are chosen
+independently of the heights yet to be assigned on $W$.
+
+\begin{theorem}[Simultaneous assignment]\label{th:sim}
+There are functions $h_s:\R\to V\setminus J$, for $s\in\N$, with
+\begin{equation}\label{eq:heights}
+ h_s(t)=
+ \begin{cases}
+ F(t),& t\text{ a finite stop},\\
+ u_{i(s,t)},&t\in\Q,\\
+ \text{a member of }\Orb,&t\in W ,
+ \end{cases}
+\end{equation}
+such that for every request there is an interval homeomorphism
+$\phi:U\to U'$ of the requested sign, matching the marks bijectively
+and preserving their colours. It preserves the three kinds of positions.
+At each $t\in U$ there is a finite record $\ell(t)$ of matched mark
+pairs, in the order in which their corrections are to be applied, with
+\begin{equation}\label{eq:master}
+                 h_{s'}(\phi(t))=g_{\ell(t)}(h_s(t)).
+\end{equation}
+No source or target identifier occurs twice in a record in that role.
+A mark's record ends in its own pair. At ordinary addresses the record
+is empty. The records also satisfy Lemma~\ref{lem:germ} below.
+\end{theorem}
+
+\subsection{The first pairing and the digit tables}
+Apply Lemma~\ref{lem:line} to the two total compressions at depth
+$n$, using Lemma~\ref{lem:mixed} and $g$. Its rational bijection
+pairs the depth $n+1$ cells. Inside each such pair, delete the two
+prefixes of length $n+1$. Retain the original digit numbers for the
+tails. There are at most $\ccont$ pairs when all requests are included,
+since a colouring has a countable domain. Give each \emph{request
+together with its source initial cell} a distinct infinite binary
+code $\beta$. The use of the cell as part of the name will be important
+when reading an edge backwards.
+
+In two matched cells of depth $m$, the next digit is to be
+transformed by a rational permutation underlying a line
+homeomorphism $P$. Its choice depends only on the source prefix
+already read. It pairs the children, changing digit $x_m$ to $P(x_m)$.
+Every row has sign $\varepsilon$. The current motion $g_\ell$ in a
+cell is obtained from the initial motion by the corrections inherited
+along its ancestors. It fixes $\alpha_m$ since all turns fix the
+protected set. A standard row uses \eqref{eq:name} with
+$\sigma=\beta|m$ and transformation $g_\ell$.
+
+We keep commitments between marks. At each finite depth a cell contains
+at most one committed mark in the current construction, and that mark
+and its mate have tails identically zero from this depth onwards.
+Such a cell uses a locked standard row. Only its zero child inherits
+the commitment. All children inherit the correction record. Other
+cells normally use an unlocked standard row.
+
+\begin{lemma}[A finite extension]\label{lem:insert}
+Starting at any current depth, a specified uncommitted mark on
+either side can be paired with a mark of the same colour in finitely
+many further levels. All earlier commitments persist. Every row
+containing a previously committed zero tail remains standard and locked.
+\end{lemma}
+\begin{proof}
+Advance by standard rows until the given address lies in a cell free
+of a commitment. This takes finitely many steps, because a different
+address eventually leaves a given zero tail. Pick a mark of the same
+colour in the paired cell, using density. Along these two addresses
+use Lemma~\ref{lem:line} with one prescribed digit pair per level.
+Take at least one step and go far enough for both remaining tails
+to be zero. All other rows use standard choices. If the specified
+mark was on the target side, read the inverse permutations to find
+the source cell and prescribe the pairs in source-to-target order.
+
+In the final cell append the matched pair $i\mapsto j$ to its record,
+apply \eqref{eq:turn} with the then current image of $u_i$, and lock
+the two zero tails. By \eqref{eq:ready} and the two-role argument, the
+update is legal, including when $i=j$. Indeed the inherited record
+only used committed marks, and neither identifier has appeared in
+its present role. The new correction changes no previously decided
+cell boundary, whose height is protected. No other commitment lies
+in the cell to which the correction is applied.
+\end{proof}
+
+\subsection{Common standard levels}
+Fix a free ultrafilter $\OO$ on $\N$. It will be used for every code.
+For one code enumerate all source and target marks in its paired cells
+in a single list. Starting at $d_0=n+1$, construct depths
+$d_0<d_1<\cdots$ in advance for a binary tree of decisions. At depth
+$d_k$ there are at most $2^k$ histories. For each history prepare two
+extensions. An idle extension uses standard rows only. A working
+extension satisfies the first unfulfilled task by Lemma~\ref{lem:insert}.
+Choose one such extension per history, take a common strictly larger
+depth $d_{k+1}$ at least as large as all their finishing depths, and
+pad by standard rows. Keep both choices for the next step.
+
+The blocks $[d_k,d_{k+1})$ of digit indices partition a cofinite tail.
+Exactly one of the unions of even and odd blocks belongs to $\OO$.
+Make that parity idle and the other parity working. Infinitely many
+working rounds exhaust the list. The union $U_\beta$ of the idle blocks
+belongs to $\OO$, and every row at each of its levels is standard.
+All locked rows are standard even during working blocks.
+
+\fig{levels}{Two possible block schedules on the same absolute digit
+axis. Filled blocks are idle. The highlighted column is a common
+standard level. The ultrafilter gives arbitrarily late such levels
+for every finite set of codes.}{fig:levels}
+
+The completed tables give bijections of full addresses within each
+initial pair. Decoding the target recursively determines each next
+source digit, since the previously decoded prefix determines its
+permutation. This also proves that the first place of disagreement
+of two tails is preserved. All marks on both sides have been paired.
+Consequently the bijections restrict to ordinary addresses. Their
+union for a request has the prescribed order and extends uniquely
+to a homeomorphism $\phi:U\to U'$ by density. It extends to the closed
+intervals with the corresponding order of the ends.
+
+\begin{lemma}[Recovery of actual coordinates]\label{lem:through}
+The interval map carries each paired cell onto its mate. In a paired
+parent $I_p\to I_{p'}$ of depth $m\ge n+1$ with row $P$ it satisfies
+\[
+             \pi_{p'}(\phi(t))=P(\pi_p(t))\qquad(t\in I_p).
+\]
+The same identity holds for the two total compressions with their
+initial line map. In particular membership in $L_m$ is preserved for
+$m\ge n+1$.
+\end{lemma}
+\begin{proof}
+The images of addresses in each cell are coinitial and cofinal in
+its mate, with order reversed when appropriate. Apply the same
+observation to the inverse. This proves the cell assertion even at
+positions without addresses. Each displayed coordinate identity
+holds on the dense address images by the digit rule. Both sides
+are continuous, so the identities hold everywhere in their domains.
+\end{proof}
+
+\subsection{Why propagation has no ambiguity}
+Form a graph on $\N\times W$. A code gives an edge from $(s,t)$ to
+$(s',\phi(t))$ wherever that code's initial cell contains $t$.
+It carries the initial transformation $g$ of the request. Multiple
+labels are retained. The reverse direction carries $g^{-1}$.
+\begin{lemma}\label{lem:nocycle}
+This graph has no nonempty reduced closed walk.
+\end{lemma}
+\begin{proof}
+A shortest such walk is cyclically reduced. Choose $m$ above every
+initial prefix length on it, so large that the length-$m$ prefixes
+of the finitely many distinct codes distinguish them, and with
+$m\in\bigcap_\beta U_\beta$ for the codes on the walk. This is
+possible since the intersection belongs to a free ultrafilter.
+
+Read just digit $m$ at each vertex. Each step now uses a standard
+rational edge, in the direction of traversal. For a backwards step
+one reads the row at the original source prefix. An adjacent inverse
+pair of labelled edges would have the same code in opposite directions.
+The partial bijection belonging to that code has unique forward and
+backward values at the common vertex. Thus the original steps would
+already have cancelled. The projected walk is cyclically reduced.
+
+Lemma~\ref{lem:forest} forces all digits on this walk to be zero and
+all rows to be locked. In particular every step follows a locked
+zero child. The next row is therefore standard and locked, whether
+or not $m+1$ is an idle level. The longer prefixes still distinguish
+the codes. Repeating the argument gives zeros at \emph{every} later
+level. Each vertex would be a mark, contrary to membership in $W$.
+\end{proof}
+
+Choose a representative in each component, give it value $\alpha_0$,
+and carry this value along a finite walk using the transformations
+on the edges. Traversing one walk and returning along another gives
+a closed walk. Removing inverse pairs leaves the empty walk by
+Lemma~\ref{lem:nocycle}. Thus the value is well defined, lies in
+$\Orb$, and is transported by the initial transformation along
+every edge.
+
+\subsection{Reading the three kinds of positions}
+Use the propagated values on $W$ and the other two prescriptions
+in \eqref{eq:heights}. For $t\notin L_{n+1}$ use the empty record and
+Lemma~\ref{lem:mixed} on both sides. For a later stop let $I_p$ be
+the last open cell containing $t$ and use the record in its row.
+The two final colours are read on $c_{|p|}$ and correspond by
+Lemmas~\ref{lem:line} and~\ref{lem:through}. For a mark use the
+record just after its own pairing, which stays unchanged along its
+locked zero tail. Its final motion sends $u_i$ to $u_j$. The ordinary
+case was proved by propagation. This proves \eqref{eq:master} with
+the same $h_s$ for every request.
+
+Call an edit \emph{late at $b$} if both its identifiers are at least
+$b$. We will use the following local form of the record assertion.
+\begin{lemma}\label{lem:germ}
+At a mark or a finite stop $t$ which is not a cell endpoint, for
+every $b$ all sufficiently close positions in $U$ are either ordinary
+or have records extending $\ell(t)$ by edits late at $b$. At either
+outer end of $U$ all nearby records have only late edits, provided
+the initial cells have closures internal to $U$.
+\end{lemma}
+\begin{proof}
+Only finitely many paired marks have a low identifier in either role.
+Each edit acts in the cell in which it was appended and descendants
+of that cell. At a finite stop inside its last open cell the preceding
+record is therefore common to all nearby nonordinary positions.
+Any further low edit is supported inside one of finitely many closed
+children containing the corresponding low pairs. The stop is outside
+all these closures. For a first stop the same argument uses the initial
+cells. At a mark go far enough down its locked tail that the cell
+excludes every other one of the finitely many low pairs. The record
+at this depth is the mark's final record. At an outer end avoid the
+finitely many closed initial cells in question. This proves the lemma
+and completes Theorem~\ref{th:sim}.
+\end{proof}
+
+\begin{theorem}[Free action on the line]\label{th:free}
+Let $\mathcal R$ consist of all triples of an orientation and two
+binary colourings of $\Q$ with dense colour classes. There is an
+action of the free group on $\mathcal R$ by homeomorphisms of $\R$
+such that the generator of each triple has its prescribed orientation,
+permutes $\Q$ and matches its two colourings. On a common invariant
+dense $G_\delta$ set disjoint from $\Q$ the action is free.
+\end{theorem}
+\begin{proof}
+Use one line, all of $\R$ and the full addresses from digit zero.
+Give each triple a distinct binary code. Use the same construction
+with constant colours on the compression lines, no height edits and
+one trivial transformation. At level zero the standard family can
+be taken with the empty code prefix. The insertion and scheduling
+arguments are unchanged. The maps permute $W$ as well as the marks.
+If a nontrivial reduced word fixed a point of $W$, its successive
+letters would trace a nonempty reduced closed walk, excluded by
+Lemma~\ref{lem:nocycle}. The generator assignments extend to the
+free group by its universal property.
+\end{proof}
+
+\begin{corollary}\label{cor:transport}
+Write $g_r$ for the generators just obtained and $W$ for their common
+invariant set. For every nonempty set $D$ and every family of
+permutations $\sigma_r$ of $D$, there is a map $b:W\to D$ with
+\[
+                    b(g_r x)=\sigma_r(b(x))\qquad(r\in\mathcal R,\ x\in W).
+\]
+\end{corollary}
+\begin{proof}
+The permutations extend to an action of the free group on $D$.
+Choose one point in each orbit in $W$ and assign it an arbitrary
+value in $D$. Transport the value by the action. Freeness makes
+the transporting group element unique. No regularity of $b$ is
+asserted.
+\end{proof}

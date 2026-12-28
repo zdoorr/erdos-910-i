@@ -1,0 +1,94 @@
+% Compile twice with pdfLaTeX. Vector illustrations are supplied.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=27mm,bottom=27mm,left=28mm,right=28mm,headheight=22pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,enumitem,fancyhdr,xcolor}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[unicode=true,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{152C41}
+\definecolor{sea}{HTML}{00635C}
+\definecolor{rulegray}{HTML}{A9BAC3}
+\hypersetup{pdftitle={Simultaneous Height Assignments on Trees and a Counterexample to Erd\H{o}s Problem 910(i)},
+pdfauthor={Justin Du},pdfsubject={General topology and dimension theory},pdfkeywords={connected sets, homeomorphisms, non-cut points, trees, Lean},
+colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Justin Du}
+\fancyhead[R]{\small\color{ink}\itshape Simultaneous height assignments on trees}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt,parsep=1pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)}}
+\raggedbottom
+\widowpenalty=8000\clubpenalty=8000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ccont}{\mathfrak c}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\B}{\mathcal B}
+\newcommand{\OO}{\mathcal U}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\eqdef}{\coloneqq}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\logic}{\textup{(H)}}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\fig}[3]{\begin{figure}[tbp]\centering
+\includegraphics[width=.99\linewidth]{#1.pdf}
+\caption{\small #2}\label{#3}\end{figure}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Simultaneous height assignments on trees}{title}
+\begin{center}
+{\LARGE\bfseries\color{ink}Simultaneous Height Assignments on Trees\\[4pt]
+and a Counterexample to Erd\H{o}s Problem 910(i)\par}
+\vspace{11pt}
+{\large Justin Du\par}
+\vspace{5pt}
+{\small December 2026\par}
+\end{center}
+\input{introduction}
+\input{trees}
+\input{motions}
+\input{compression}
+\input{matching}
+\input{addresses}
+\input{graph}
+\input{paths}
+\input{limit}
+\input{dimension}
+\input{structure}
+\input{category}
+\input{compactification}
+\input{restrictions}
+\input{verification}
+\input{references}
+\end{document}

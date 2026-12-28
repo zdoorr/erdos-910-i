@@ -1,0 +1,103 @@
+\section{Category on the parameter arcs}\label{sec:category}
+
+The common assignment has a feature that would be lost if one
+assigned a single fixed height to all ordinary addresses. We state
+it for the segment functions of \eqref{eq:heights}. Category in this
+section is measured in the parameter, not in the graph.
+
+\begin{theorem}\label{th:category}
+For every $s\in\N$, $z\in\Orb$ and nonempty open interval $U$,
+\[
+         U\cap A_{s,z}\quad\text{is nonmeagre},\qquad
+ A_{s,z}=\{t\in W:h_s(t)=z\}.
+\]
+On any nonempty open subarc of a nondegenerate parameter path, the
+inverse image under $H$ of any subset of $K$ separating two members
+of $\Orb$ fails to have the Baire property. In particular there is
+no height $z_*$ for which the inverse image of every neighbourhood is
+comeagre on some fixed nonempty open subarc.
+\end{theorem}
+\begin{proof}
+Since $W$ is comeagre and $\Orb$ is countable, at least one fibre
+$A_{s,z}$ is nonmeagre. At any chosen positive depth it has a
+nonmeagre intersection with some cell of that depth.
+
+For $g\in\Gamma$ erase from its word all moves in the root plane.
+The new word acts on $\mathcal P$ exactly as $g$ does, since every
+root move fixes that region pointwise and the other moves preserve
+it. The new word fixes all places in the root, so it is admissible
+between any two cells of the same sufficiently large depth, on any
+two lines. Use any dense mark colourings. The ordinary part of
+Theorem~\ref{th:sim} carries the intersection of $A_{s,z}$ with
+the first cell onto the intersection of $A_{s',gz}$ with the second.
+Meagreness of these subsets is invariant under the interval
+homeomorphism, since the intervals are open in $\R$.
+
+Consequently the property of having a nonmeagre fibre on some
+line holds for $z$ if and only if it holds for $gz$. For the reverse
+direction first find a nonmeagre target cell and then use the inverse
+interval homeomorphism. The equivalence extends to
+$\widehat\Gamma$, hence to the whole orbit. Taking $g=\id$ and
+placing the target cell inside the given $U$ proves the first assertion.
+
+Every open subarc contains a single-segment open piece in affine
+coordinates. Thus both the specified inverse image and its complement
+are nonmeagre in every open part. A set with the Baire property
+differs from an open set by a meagre set. If that open set is empty
+the set is meagre, and otherwise its complement is meagre on a
+nonempty open part. Both alternatives are excluded. Finally, given
+$z_*$, take a member of $\Orb$ different from $z_*$ and delete it
+from $K$ to obtain the required neighbourhood.
+\end{proof}
+
+\subsection{Two obstructions for other height assignments}
+We explain the role of the construction by comparing it with two
+simpler prescriptions. Assume for this paragraph that a height
+assignment on the same parameter tree satisfies the connectedness
+criterion of Theorem~\ref{th:lift}, with the same prescription of
+joint heights at the original tips. We require only the criterion,
+without assuming that all prunings have homeomorphic graphs.
+
+By the proof of \eqref{eq:components}, a graph homeomorphism between
+two prunings preserves betweenness of their parameter points. Its
+underlying bijection is a tree homeomorphism by the direction subbase.
+In particular it induces an interval homeomorphism on each
+nondegenerate parameter path. Two consequences follow.
+
+\begin{proposition}\label{prop:obstructions}
+Each of the following prescriptions prevents \eqref{eq:H}.
+\begin{enumerate}
+\item All trivalent points have one height $a$ different from the
+height of every original tip.
+\item For a fixed height $a$ different from every original tip height,
+the fibre at $a$ contains a dense $G_\delta$ on each nondegenerate
+parameter path.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In (i), being trivalent is detected by the number of components after
+deletion. In the original graph no non-cut point is in the closure
+of the trivalent points, by the second projection. At a trivalent
+point keep the point and just one of the two directions along its
+parent segment. This is a pruning. Indeed the direction is open and
+convex, has dense tips of every joint height and accumulates at the
+retained point. The point is now a relative tip, yet is approached
+in the graph by trivalent points of the retained segment, which have
+height $a$. The two graphs cannot be homeomorphic.
+
+In (ii), the fibre at $a$ is preserved by every such homeomorphism.
+At a point of this height take a path starting there. Intersect the
+dense $G_\delta$ on its interior with the inverse image of the one
+on the corresponding path. By Baire, points of the intersection
+approach the given endpoint. They converge in the source graph,
+and continuity forces the image endpoint to have height $a$ too.
+Apply the same argument to the inverse. Cut a segment at an interior
+point of height $a$ and keep this point and one direction.
+The resulting pruning has a relative tip of height $a$, which the
+original graph lacks.
+\end{proof}
+
+In the constructed graph the trivalent points form a closed discrete
+subspace. Their distinct heights $u_i$ can accumulate only at the
+omitted origin. Theorem~\ref{th:category} rules out the second
+prescription on every open subarc.

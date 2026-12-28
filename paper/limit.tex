@@ -1,0 +1,146 @@
+\section{The homeomorphism of the whole graph}\label{sec:limit}
+
+\begin{theorem}[Lifting a pruning]\label{th:lift}
+For every pruning $S$ there is a homeomorphism $f:T\to S$
+satisfying \eqref{eq:two}. Consequently $X_S\cong X_T$. For
+nondegenerate $S\subseteq T$, connectedness of $X_S$ is equivalent
+to convexity and \eqref{eq:dense}.
+\end{theorem}
+
+\subsection{The finite stages}
+At any stage we have a betweenness-preserving bijection $f_A:A\to B$
+between finite unions of paths forming convex subtrees of $T,S$.
+Single points are allowed. The complementary directions on the two
+sides are paired. More precisely each remaining piece $L$ is a
+direction at some $a\in A$ disjoint from $A$, matched to a direction
+$R$ in $S$ at $c=f_A(a)$ disjoint from $B$. These pieces partition
+the respective complements. Each pair has a motion $g$ with
+$gH(a)=H(c)$ satisfying \eqref{eq:ready} on the identifiers in $L,R$.
+We retain the provisional function $E:T\to V$ defined by
+\[
+ E(t)=H(f_A(t))\quad(t\in A),\qquad
+ E(t)=gH(t)\quad(t\in L).
+\]
+In addition we maintain at every $x\in A$ the condition
+\begin{equation}\label{eq:stage}
+ t_i\to x\quad\Longrightarrow\quad
+ \big(H(t_i)\to H(x)\ \Longleftrightarrow\ E(t_i)\to E(x)\big).
+\end{equation}
+Initially choose original tips in $T,S$ of the same joint height.
+The complements give a single pair of directions with $g=\id$.
+Then $E=H$.
+
+\begin{lemma}[Extension in both directions]\label{lem:graft}
+At stage number $k$ we may add any specified original tip in $T$
+to the domain or any specified relative tip in $S$ to the range,
+preserving all the preceding conditions and the earlier matching.
+\end{lemma}
+\begin{proof}
+If the tip is already present do nothing. Otherwise use its unique
+unused pair $L,R$. For a specified $b\in L$, choose $d\in R$ of
+height $gH(b)$ by \eqref{eq:dense}. This is an original tip by
+\eqref{eq:joint}. For a specified $d\in R$ of joint height choose
+$b\in L$ of height $g^{-1}H(d)$. If $H(d)\notin J$, first use
+Lemma~\ref{lem:landing}(ii) for $g,k,H(d)$ and choose $b\in L$ of
+the supplied height $w\in J$. These choices use relative openness of
+the directions.
+
+Adjoin the matched paths of Lemma~\ref{lem:path}. Each meets the old
+part only at the attachment point. A path joining an old and a new
+point passes through that attachment, so the enlarged parts are
+convex and betweenness is preserved. Replace $L,R$ by the corresponding
+side directions at the colour-$1$ marks of the two paths.
+Indeed every remaining point in $L$ projects to the interior of
+$[a,b]_T$. Projection to $a$ would put the point outside the direction
+of $b$, and projection to $b$ contradicts terminality. The same
+argument in $S$ uses the relative terminality of $d$. At each internal
+position there is at most one side direction. Its inherited motion is
+admissible by Lemma~\ref{lem:path}.
+
+Write $\pi$ for projection to $[a,b]_T$. The new function on $L$ is
+\begin{equation}\label{eq:actual}
+ E'(t)=\theta_{\pi(t)}H(t)\quad(t\ne b),\qquad E'(b)=H(d).
+\end{equation}
+Outside $L$ it remains $E$. In \eqref{eq:actual} the height is evaluated
+at $t$ itself. Replacing it by the height at $\pi(t)$ would lose
+precisely the information needed for inverse continuity on side
+directions.
+
+At a new internal point use continuity of $\pi$ and
+\eqref{eq:localtwo}. The value $H(t)$ is an allowed test value over
+$\pi(t)$, since unequal positions require a side direction and
+hence a mark. At $b$ use the free-end conclusion and the exact value
+there. At $a$ combine the initial-end conclusion on $L$ with the
+old assertion on its complement. Formally one splits a sequence
+into the two subsequences and ignores finite parts. At any other
+old point a neighbourhood misses $L$, since $\cl L\subseteq L\cup\{a\}$.
+Thus \eqref{eq:stage} persists.
+\end{proof}
+
+\fig{graft}{One extension, with the old matched subtrees in grey and
+the new paths in dark green. The new side directions correspond at
+$r,r'$. For a point $t$ on a side direction the motion is selected
+at $r$ and acts on $H(t)$. Only one side direction is drawn.}{fig:graft}
+
+\subsection{Exhaustion and a uniform estimate}
+Enumerate the original tips and the relative tips, allowing repetitions.
+In round $n$ make a forward extension for tip $n$ and a backward
+extension for tip $n$ on the other side, both with stage number $n$.
+Write $A_n,B_n,E_n$ for the data at the start of the round.
+The matched subtrees exhaust $T,S$ because their respective tip sets
+span them. The union $f$ of the partial maps is a bijection preserving
+betweenness in both directions. By Lemma~\ref{lem:tree} it is a
+homeomorphism. It remains to establish the height assertion.
+
+Let $I_n,I'_n$ be the identifier sets in $A_n,B_n$. Even one added
+path may account for infinitely many identifiers. Set
+\[
+ b_n=\sum_{i\in I_n}\rho_i+\sum_{j\in I'_n}\rho_j-4\rho_n .
+\]
+This is increasing and bounded above by $4$. Write $b_\infty=\sup b_n$.
+\begin{lemma}\label{lem:estimate}
+For each $z\in V$ and all sufficiently large $n$,
+\begin{equation}\label{eq:uniform}
+ \sup_{t\in T}\left|d_K(H(f(t)),z)-d_K(E_n(t),z)\right|
+ \le b_\infty-b_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $n$ beyond $N(z)$ and after every identifier below $N(z)$
+occurring on the relevant side has been covered on that side.
+In one extension the change from $g$ to $g_j$ costs at most $\rho_n$
+in distance to $z$ by \eqref{eq:landcost}, including at the free end.
+For a point of the new path or a point in a new side direction,
+each subsequent turn in its record costs at most $\rho_i+\rho_j$.
+Both identifiers are new in their respective roles, and neither role
+is repeated in the record. This bounds the change for each point by
+$\rho_n$ plus the two sums over the newly covered identifiers, with
+the \emph{same bound} for all points. The two extensions give
+\[
+ |d_K(E_{n+1}(t),z)-d_K(E_n(t),z)|\le b_{n+1}-b_n
+\]
+since $4(\rho_n-\rho_{n+1})=2\rho_n$. Telescope up to any later
+round. For each $t$ take a later round containing $t$, when its
+output has the final value. This gives \eqref{eq:uniform}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:lift}]
+Fix $x\in T$. Choose $m$ so that $A_m$ contains $x$ and a point in
+each direction at $x$. There are at most three. From then on no
+extension can attach at $x$. Indeed an unused direction there would
+be disjoint from $A_m$. Each subsequent modification is confined to
+a direction whose closure misses $x$. For each \emph{fixed} $n\ge m$
+there are only finitely many modifications up to round $n$, so $E_n$
+and $E_m$ agree near $x$. This neighbourhood may shrink with $n$.
+
+Set $z=H(f(x))=E_m(x)$. Given any tolerance, first choose $n$ making
+the right side of \eqref{eq:uniform} smaller than that tolerance,
+then use the neighbourhood just obtained. It follows that
+\[
+ \lim_{t\to x}\big(d_K(H(f(t)),z)-d_K(E_m(t),z)\big)=0.
+\]
+Condition \eqref{eq:stage} at the fixed stage $m$ proves both
+directions of \eqref{eq:two}. Thus the graph lift is a homeomorphism.
+Propositions~\ref{prop:connected} and~\ref{prop:nec} give the
+connectedness equivalence.
+\end{proof}

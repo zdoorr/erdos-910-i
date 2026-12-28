@@ -1,0 +1,148 @@
+\section{Non-cut points and arbitrary deletions}\label{sec:structure}
+
+In this section we identify $X$ with $X_T$ and put
+$\iota(t)=(t,H(t))$. For a point $x$ of a pruning $S$, the
+topological components of $X_S\setminus\{\iota(x)\}$ are precisely
+\begin{equation}\label{eq:components}
+ X_{S\cap D_x(y)}\qquad (y\in S\setminus\{x\}),
+\end{equation}
+with duplicate sets omitted. Indeed each indicated part is the trace
+of a relatively open convex subset, which inherits
+\eqref{eq:dense}. Its trace is connected by Theorem~\ref{th:lift}
+or is a singleton. Conversely a connected subset spanning two
+directions must project across $x$. In particular, relative tips
+correspond exactly to non-cut points. Betweenness is recovered from
+the graph topology alone, since for distinct $x,y,z\in S$ the
+condition $x\in[y,z]_T$ means that deleting $\iota(x)$ separates
+$\iota(y)$ and $\iota(z)$ into different components.
+
+\subsection{Counting connected sets}
+Each pruning is determined by a sequence enumerating its relative
+tips, with repetitions allowed, because it is the union of paths
+between them. Since $|T|=\ccont$, there are at most
+$\ccont^{\aleph_0}=\ccont$ prunings. For $0<t<1$ the sets
+\[
+ S_t=\{x\in T:x_\varnothing<t\}
+\]
+are nondegenerate open convex sets, hence prunings. The $X_{S_t}$
+form a strictly increasing chain of proper connected subspaces. Each
+has a complement of cardinality $\ccont$ by looking just at the
+remaining root positions. This proves the exact cardinality in
+Theorem~\ref{th:structure}, including the lower bound for proper
+subspaces. It also exhibits a difference from the countable-complement
+condition in \cite{R58}.
+
+\begin{remark}
+For any nondegenerate connected separable metric space satisfying
+\eqref{eq:H}, the upper bound follows also by counting continuous
+self-maps, which are determined by their values on a countable dense
+set. In particular for any connected $A$ one has
+$2^{|\cl A\setminus A|}\le\ccont$, since between $A$ and $\cl A$
+every intermediate set is connected. Thus if $2^{\aleph_1}>\ccont$,
+every such difference is countable. The path description gives a
+more specific encoding for the present example.
+\end{remark}
+
+\subsection{Compact subsets}
+The set $X_{S_t}$ is a nonempty proper open subset of $X$ homeomorphic
+to $X$. If $X$ were compact this copy would also be closed, a
+contradiction. Now let $C$ be a compact subset containing a
+nondegenerate connected subset $A$. Its closure in $X$ is compact,
+connected and nondegenerate, contradicting \eqref{eq:H}. Thus every
+compact subset is totally disconnected, as asserted. A compact
+connected image is therefore a singleton whenever nonempty.
+
+There is a related countable closed cover. Restrict the graph to each
+original closed segment. Each restriction is closed in $X$ and
+totally disconnected, because a nondegenerate connected part would
+have to contain points at every joint height by
+Proposition~\ref{prop:nec}. The segment contains at most two original
+tips. This applies also to every connected copy, via a homeomorphism.
+
+\subsection{Fibres over the joints}
+Enumerate the distinct joints as $q_j$, $j\in\N$, and put
+$B_j=\{(x,H(x)):H(x)=q_j\}$. By \eqref{eq:joint} and
+\eqref{eq:components} they partition $N(X)$. They are closed in $X$
+by continuity of the second projection and countable since all their
+points are original tips. Every nondegenerate connected $X_S$ meets
+each $B_j$ by \eqref{eq:dense}, so $X\setminus B_j$ is totally
+disconnected. In particular every point has a totally disconnected
+open neighbourhood, by choosing a fibre missing it.
+
+The projection of $X_S\cap B_j$ is a dense subspace of $S$, and
+on this fibre projection is an isometry for the maximum product
+metric. A dense subset of a nondegenerate connected metric space
+has no isolated points. Indeed any neighbourhood of one of its points
+contains an open set away from that point, which meets the dense
+subset. Thus $X_S\cap B_j$ is countable, nonempty and has no isolated
+points. Also $N(X)$ is dense in $X$, since one can approximate a
+given height by a joint and then approximate any tree position by an
+original tip of that joint height. The same argument about isolated
+points applies to $N(X)$.
+
+We use the classical characterization of the rationals
+\cite{Sierpinski}. For completeness we give the particular proof used
+to obtain this step in the formalization.
+
+\begin{lemma}\label{lem:rat}
+A nonempty countable metric space $M$ with no isolated points is
+homeomorphic to $\Q$.
+\end{lemma}
+\begin{proof}
+Every point has arbitrarily small clopen balls, by avoiding the
+countable set of distances from that point. Schedule all triples
+$(x,b,k)\in M\times\{0,1\}\times\N$ infinitely often. At step $i$
+choose a different $y$ agreeing with $x$ in the preceding finitely
+many binary coordinates, whose common fibre is a neighbourhood of $x$.
+Use a clopen ball about $x$ of radius less than $1/(k+1)$ missing $y$.
+Assign bit $b$ inside and $1-b$ outside.
+
+The binary codes separate points. Order their range lexicographically.
+At every point and after every prescribed prefix there are points
+on both sides sharing that prefix, by the two scheduled values of $b$.
+This gives density of the order and absence of endpoints. A countable
+dense linear order without endpoints is order isomorphic to $\Q$.
+The map into that order is continuous because strict comparison is
+witnessed by finitely many clopen coordinates. Conversely a sufficiently
+long prefix confines the point to an arbitrarily small ball, and the
+two-sided approximation puts an order interval about the point inside
+the prefix. Thus the inverse is continuous.
+\end{proof}
+
+We obtain $X_S\cap B_j\cong\Q$ and $N(X)\cong\Q$. Equation
+\eqref{eq:components} concerns endpoints relative to $S$, whereas
+$X_S\cap B_j$ uses original tips of $T$. These two descriptions need
+not pick out the same set.
+
+\subsection{The deletion criterion}
+Let $D\subseteq N(X)$ and put $S=\iota^{-1}(X\setminus D)$. This set
+is convex because no original tip is strictly between two tree points.
+It is dense in $T$, since every open piece of a segment contains a
+point which is not a tip. In particular it has at least two points.
+For each $j$, the projection of $B_j\setminus D$ is
+$S\cap H^{-1}(q_j)$. Its density in $S$ is equivalent to its density
+in $T$, as $S$ is dense. The latter in turn is equivalent to its
+density in $H^{-1}(q_j)$, using \eqref{eq:joint}. Projection restricted
+to $B_j$ is a homeomorphism. Thus Theorem~\ref{th:lift} gives exactly
+\eqref{eq:delete}. This argument allows arbitrary subsets of $N(X)$.
+
+For every $j$ partition $B_j$ into countably many disjoint dense
+sets $B_{ji}$. For example, enumerate the pairs of a nonempty basic
+open set and an index, assigning a fresh point each time to the
+corresponding class, and put unused points in the first class.
+This is possible because there are no isolated points. Then
+$F_i=\bigcup_j B_{ji}$ is dense in $X$ and meets each $B_j$ densely.
+If $D$ misses one $F_i$, \eqref{eq:delete} holds. Theorem~\ref{th:main}
+identifies the surviving space. Transport all these conclusions by
+a homeomorphism onto any nondegenerate connected subspace. This
+completes the proof of Theorem~\ref{th:structure}.
+
+\begin{corollary}
+There is a countable dense set $A$ of non-cut points such that
+$X\setminus D\cong X$ for every $D\subseteq A$. In the same $X$,
+removing a closed copy of $\Q$ consisting of non-cut points can leave
+a totally disconnected space.
+\end{corollary}
+\begin{proof}
+Take $A=F_0$ and retain $F_1$. For the second assertion remove $B_0$.
+\end{proof}

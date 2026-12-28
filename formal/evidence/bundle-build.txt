@@ -1,0 +1,48 @@
+ℹ [5160/5164] Built Erdos910iFull (103s)
+info: Erdos910iFull.lean:57:0: def Problem910.Question : Prop :=
+∀ (n : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))),
+  IsConnected X → X.Nontrivial → ∃ Y ⊆ X, IsConnected Y ∧ Y.Nontrivial ∧ ¬Nonempty (↑Y ≃ₜ ↑X)
+info: Erdos910iFull.lean:58:0: def Problem910.Witness : Prop :=
+∃ X,
+  IsConnected X ∧
+    (∃ a ∈ X, ∃ b ∈ X, a ≠ b) ∧
+      smallInductiveDimension ↑X = 1 ∧ ∀ Y ⊆ X, IsConnected Y → (∃ a ∈ Y, ∃ b ∈ Y, a ≠ b) → Nonempty (↑Y ≃ₜ ↑X)
+info: Erdos910iFull.lean:19139:0: 'ZFC910.counterexample3_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19140:0: 'ZFC910.constructed_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19141:0: 'ZFC910.Narrow.Construction.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19142:0: 'ZFC910.Narrow.Construction.countEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19143:0: 'ZFC910.erdos_910_i_false_in_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19166:0: 'Answer910.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19167:0: 'Answer910.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19324:0: 'Answer910.exact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19548:0: 'Answer910.RationalSpace.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19648:0: 'Answer910.punctiform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19798:0: 'ZFC910.Narrow.Construction.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19878:0: 'Answer910.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:19921:0: 'Answer910.structure_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:20083:0: 'ZFC910.Narrow.Construction.delete_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:20229:0: 'Answer910.partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos910iFull.lean:20230:0: 'Answer910.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5162/5164] Built FreeLine (34s)
+info: FreeLine.lean:210:0: simultaneousRealLine : ∃ W g p,
+  Dense W ∧
+    IsGδ W ∧
+      (∀ (q : ℚ), ↑q ∉ W) ∧
+        (∀ (r : RealRequest) (x y : ℝ), x < y ↔ if r.up = true then (g r) x < (g r) y else (g r) y < (g r) x) ∧
+          (∀ (r : RealRequest) (q : ℚ), (g r) ↑q = ↑((p r) q) ∧ r.src q = r.dst ((p r) q)) ∧
+            (∀ (r : RealRequest), ⇑(g r) '' W = W) ∧
+              ∀ (V : Type) (x : V) (act : RealRequest → V ≃ V),
+                ∃ h, ∀ (r : RealRequest), ∀ x ∈ W, h ((g r) x) = (act r) (h x)
+info: FreeLine.lean:211:0: freeRealLine : ∃ W ρ p,
+  Dense W ∧
+    IsGδ W ∧
+      (∀ (q : ℚ), ↑q ∉ W) ∧
+        (∀ (r : RealRequest) (x y : ℝ),
+            have g := ρ (FreeGroup.of r);
+            x < y ↔ if r.up = true then g x < g y else g y < g x) ∧
+          (∀ (r : RealRequest) (q : ℚ), (ρ (FreeGroup.of r)) ↑q = ↑((p r) q) ∧ r.src q = r.dst ((p r) q)) ∧
+            ∀ (w : FreeGroup RealRequest), ∀ x ∈ W, (ρ w) x ∈ W ∧ ((ρ w) x = x → w = 1)
+info: FreeLine.lean:212:0: 'ZFC910.Digit.inhabitedRequests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FreeLine.lean:213:0: 'ZFC910.Digit.simultaneousRealLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FreeLine.lean:214:0: 'ZFC910.Digit.freeRealLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5164 jobs).
