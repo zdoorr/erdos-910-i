@@ -17,7 +17,13 @@ Both spaces carry the Euclidean subspace topology. The construction works in ZFC
 
 The paper, [*Simultaneous Height Assignments on Trees and a Counterexample to Erdős Problem 910(i)*](erdos-910-i.pdf), constructs a single height assignment for continuum many interval correspondences. A back-and-forth construction then gives the required homeomorphisms. The example has exactly continuum many nondegenerate connected subsets. Every compact subset is totally disconnected, and the non-cut points form a dense copy of the rationals.
 
-See [Erdős's 1944 paper, p. 445](https://www.renyi.hu/~p_erdos/1944-06.pdf#page=4) for the original question. The result concerns part (i).
+## Why was part (i) listed as solved?
+
+In [his 1982 survey, p. 77](https://www.renyi.hu/~p_erdos/1982-33.pdf#page=19), Erdős credited Mary Ellen Rudin with counterexamples to both questions under the continuum hypothesis. The [Erdős Problems entry](https://www.erdosproblems.com/history/910) repeated that attribution.
+
+[Rudin's 1958 paper (p. 15)](https://bibliotekanauki.pl/articles/1382985.pdf#page=1) explicitly addresses the conjecture on [p. 443 of Erdős's 1944 paper](https://www.renyi.hu/~p_erdos/1944-06.pdf#page=2). Assuming the continuum hypothesis, she constructed a connected planar set $M$ in which every nondegenerate connected subset $N$ omits at most countably many points of $M$.
+
+For $M$ to answer the [homeomorphism question on p. 445](https://www.renyi.hu/~p_erdos/1944-06.pdf#page=4), now 910(i), every such $N$ must be homeomorphic to $M$. Rudin's paper does not establish this. Even deleting one endpoint from the compact interval $[0,1]$ can change its homeomorphism type by leaving the noncompact interval $(0,1]$.
 
 ## Check the proof
 
